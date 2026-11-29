@@ -326,10 +326,10 @@ details.answer .answer-box > :last-child {
 }
 .callout.case-study .callout-body-container { padding-bottom: 1.25rem; }
 </style>
-<p>Each case study below is a set of practice problems.</p>
+<p>Each group below is a set of practice problems.</p>
 <p>I recommend looking at the concept questions before the case studies, which are very in depth.</p>
-<p>Click a case study to open it. Some case studies are meant for <strong>pen and paper</strong> (a calculator is fine, but no code); the others use code: you can download the <code>.csv</code> files and play with the code and data in rstudio.</p>
-<p>The case studies come in two families that follow the same steps: <strong>fuel consumption</strong> (a regression problem) and <strong>defective parts</strong> (a classification problem, using logistic regression). The last two case studies are conceptual questions with no data.</p>
+<p>Click a case study to open it. Some case studies are meant for <strong>pen and paper</strong> (a calculator is fine, but no code); the others use code: you can also download the <code>.csv</code> files and play with the code and data in rstudio.</p>
+<p>The case studies come in two families that follow the same steps: <strong>fuel consumption</strong> (a regression problem) and <strong>defective parts</strong> (a classification problem, using logistic regression).</p>
 <p><strong>N.B. We had to use the <code>dplyr</code> function <code>pull()</code> below.</strong> That’s because we had to “pull” a plain number out of a dataframe and reuse it later. You will never have to know, or use this function. Because we didn’t learn it in the class, if you use it on an exam question, you risk getting a 0 on that question.</p>
 <p><strong>All libraries and datasets have already been loaded for you.</strong></p>
 <div class="case-study case-1 callout callout-style-simple callout-note callout-titled">
@@ -444,7 +444,7 @@ details.answer .answer-box > :last-child {
 Show answer
 </summary>
 <div class="answer-box" data-markdown="1">
-<p>With no features, the best we can do is predict <strong>one number for every new vehicle</strong>, a typical value of <span class="math inline">\(Y\)</span>. The natural choice is the <strong>sample mean</strong>:</p>
+<p>With no features, the best we can do is predict <strong>the same number for every new vehicle</strong>, the typical value of <span class="math inline">\(Y\)</span>. A natural choice is the <strong>sample mean</strong>:</p>
 <p><span class="math display">\[\hat{Y} = \bar{Y} = \frac{9 + 15 + 6 + 13 + 7 + 10}{6} = \frac{60}{6} = 10 \text{ L/100 km}\]</span></p>
 <p>A second, equally reasonable procedure is the <strong>sample median</strong>, <span class="math inline">\(\tilde{Y}\)</span>. Sorting the data gives 6, 7, 9, 10, 13, 15, so the median is the average of the two middle values:</p>
 <p><span class="math display">\[\hat{Y} = \tilde{Y} = \frac{9 + 10}{2} = 9.5 \text{ L/100 km}\]</span></p>
@@ -709,11 +709,11 @@ Show answer
 
 </div>
 <script type="webr-2-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfYmFzZSIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gMjAwXG50ZXN0IDwtIHRpYmJsZShcbiAgWF8xID0gcm91bmQocnVuaWYobiwgMzAsIDExMCkpLFxuICBYXzIgPSByb3VuZChydW5pZihuLCAxMDAwLCAyMDAwKSwgLTEpLFxuICBYXzMgPSByb3VuZChydW5pZihuLCAtNSwgMzApKSxcbiAgWF80ID0gcm91bmQocnVuaWYobiwgMjAsIDcwKSlcbikgfD5cbiAgbXV0YXRlKFkgPSByb3VuZCgwLjAwNSAqIFhfMiAtIDAuMDQgKiBYXzMgKyAwLjAwNyAqIChYXzEgLSA3MCleMiArIHJub3JtKG4sIDAsIDAuNCksIDEpKSB8PlxuICBzZWxlY3QoWSwgWF8xLCBYXzIsIFhfMywgWF80KSJ9
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfYmFzZSIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gNjBcbnRlc3QgPC0gdGliYmxlKFxuICBYXzEgPSByb3VuZChydW5pZihuLCAzMCwgMTEwKSksXG4gIFhfMiA9IHJvdW5kKHJ1bmlmKG4sIDEwMDAsIDIwMDApLCAtMSksXG4gIFhfMyA9IHJvdW5kKHJ1bmlmKG4sIC01LCAzMCkpLFxuICBYXzQgPSByb3VuZChydW5pZihuLCAyMCwgNzApKVxuKSB8PlxuICBtdXRhdGUoWSA9IHJvdW5kKDAuMDA1ICogWF8yIC0gMC4wNCAqIFhfMyArIDAuMDA3ICogKFhfMSAtIDcwKV4yICsgcm5vcm0obiwgMCwgMC40KSwgMSkpIHw+XG4gIHNlbGVjdChZLCBYXzEsIFhfMiwgWF8zLCBYXzQpIn0=
 </script>
 </div>
 </div>
-<p>We go back to the fuel consumption data, but this time with much more data: a <strong>training set</strong> of 80 vehicles and a <strong>test set</strong> of 200 vehicles.</p>
+<p>We go back to the fuel consumption data, but this time with much more data: a <strong>training set</strong> of 80 vehicles and a <strong>test set</strong> of 60 vehicles.</p>
 <p><strong>Dataframe names:</strong> <code>train</code> and <code>test</code></p>
 <p><strong>Target variable:</strong> <code>Y</code>, the fuel consumption in liters per 100 kilometers (L/100 km).</p>
 <p><strong>Features:</strong> <code>X_1</code> (speed, km/h), <code>X_2</code> (vehicle mass, kg), <code>X_3</code> (outside temperature, °C), <code>X_4</code> (driver age, years).</p>
@@ -831,12 +831,12 @@ Show answer
 <pre><code># A tibble: 6 × 7
       Y   X_1   X_2   X_3   X_4 Y_hat_mean Y_hat_median
   &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;        &lt;dbl&gt;
-1   8.2    78  1680    22    54       10.5          9.5
-2   4.6    71  1150    20    65       10.5          9.5
-3   8      74  1640    20    59       10.5          9.5
-4   7      65  1390    -4    39       10.5          9.5
-5  15.3   101  1890     5    60       10.5          9.5
-6  12.8   100  1450     9    60       10.5          9.5</code></pre>
+1   8.7    78  1640    10    21       10.5          9.5
+2   7.3    71  1770    17    38       10.5          9.5
+3   5.9    74  1400    10    45       10.5          9.5
+4   8      65  1830    19    29       10.5          9.5
+5  14.3   101  1440     2    30       10.5          9.5
+6  12.9   100  1250     1    40       10.5          9.5</code></pre>
 </div>
 </div>
 </div>
@@ -933,7 +933,7 @@ Show answer
 <pre><code># A tibble: 1 × 4
   MSE_mean MSE_median RMSE_mean RMSE_median
      &lt;dbl&gt;      &lt;dbl&gt;     &lt;dbl&gt;       &lt;dbl&gt;
-1     12.8       13.7      3.57        3.71</code></pre>
+1     12.1       11.4      3.48        3.38</code></pre>
 </div>
 </div>
 <p>Remember the units: the MSEs are in (L/100 km)², and the RMSEs are in L/100 km.</p>
@@ -970,11 +970,11 @@ Show answer
 
 </div>
 <script type="webr-6-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfZmVhdCIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gMjAwXG50ZXN0IDwtIHRpYmJsZShcbiAgWF8xID0gcm91bmQocnVuaWYobiwgMzAsIDExMCkpLFxuICBYXzIgPSByb3VuZChydW5pZihuLCAxMDAwLCAyMDAwKSwgLTEpLFxuICBYXzMgPSByb3VuZChydW5pZihuLCAtNSwgMzApKSxcbiAgWF80ID0gcm91bmQocnVuaWYobiwgMjAsIDcwKSlcbikgfD5cbiAgbXV0YXRlKFkgPSByb3VuZCgwLjAwNSAqIFhfMiAtIDAuMDQgKiBYXzMgKyAwLjAwNyAqIChYXzEgLSA3MCleMiArIHJub3JtKG4sIDAsIDAuNCksIDEpKSB8PlxuICBzZWxlY3QoWSwgWF8xLCBYXzIsIFhfMywgWF80KSJ9
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfZmVhdCIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gNjBcbnRlc3QgPC0gdGliYmxlKFxuICBYXzEgPSByb3VuZChydW5pZihuLCAzMCwgMTEwKSksXG4gIFhfMiA9IHJvdW5kKHJ1bmlmKG4sIDEwMDAsIDIwMDApLCAtMSksXG4gIFhfMyA9IHJvdW5kKHJ1bmlmKG4sIC01LCAzMCkpLFxuICBYXzQgPSByb3VuZChydW5pZihuLCAyMCwgNzApKVxuKSB8PlxuICBtdXRhdGUoWSA9IHJvdW5kKDAuMDA1ICogWF8yIC0gMC4wNCAqIFhfMyArIDAuMDA3ICogKFhfMSAtIDcwKV4yICsgcm5vcm0obiwgMCwgMC40KSwgMSkpIHw+XG4gIHNlbGVjdChZLCBYXzEsIFhfMiwgWF8zLCBYXzQpIn0=
 </script>
 </div>
 </div>
-<p>We continue with the same fuel consumption data: <code>train</code> (80 vehicles) and <code>test</code> (200 vehicles), with target <code>Y</code> (L/100 km) and features <code>X_1</code> (speed, km/h), <code>X_2</code> (vehicle mass, kg), <code>X_3</code> (outside temperature, °C), and <code>X_4</code> (driver age, years).</p>
+<p>We continue with the same fuel consumption data: <code>train</code> (80 vehicles) and <code>test</code> (60 vehicles), with target <code>Y</code> (L/100 km) and features <code>X_1</code> (speed, km/h), <code>X_2</code> (vehicle mass, kg), <code>X_3</code> (outside temperature, °C), and <code>X_4</code> (driver age, years).</p>
 <p>Our baseline models ignore the features, and they are not very good. Now we will use a linear model to bring features in.</p>
 <p><strong>Want to work in RStudio instead?</strong> Download the datasets, <a href="fuel_train.csv">fuel_train.csv</a> and <a href="fuel_test.csv">fuel_test.csv</a>, put them in your working directory, and load them with:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
@@ -1028,8 +1028,8 @@ Show answer
 1 -0.255 0.241 -0.0324 -0.121</code></pre>
 </div>
 </div>
-<p>The feature with the strongest <em>linear</em> association is <strong><code>X_2</code></strong> (vehicle mass): the scatterplot shows a clear upward trend, and its correlation is the largest in absolute value. <code>X_3</code> shows a weak downward trend, and <code>X_4</code> looks like a shapeless cloud.</p>
-<p>Look at <code>X_1</code> too: its correlation is close to zero, but the scatterplot is <em>definitely not</em> a shapeless cloud. It has a clear U shape. A correlation coefficient only measures <em>linear</em> association, so it misses this completely.</p>
+<p>Looking only at the correlations, <code>X_1</code> (about −0.26) and <code>X_2</code> (about 0.24) are roughly tied. The scatterplots tell them apart: <code>X_2</code> shows a clear upward trend, so we would add <strong><code>X_2</code></strong> (vehicle mass). <code>X_3</code> and <code>X_4</code> look like shapeless clouds.</p>
+<p>Look at <code>X_1</code> too: its correlation is fairly weak, but the scatterplot is <em>definitely not</em> a shapeless cloud. It has a clear U shape. A correlation coefficient only measures <em>linear</em> association, so it misses most of this, and a straight line in <code>X_1</code> can’t capture it either.</p>
 </div>
 </details>
 <p><span class="q-num">Q2</span> <strong>Now suppose you are also allowed to transform one of the features before adding it to the model. Which feature would you choose and what transformation would you apply? Create the transformed feature, called <code>X_1_t</code> or similar, in both <code>train</code> and <code>test</code>.</strong></p>
@@ -1124,20 +1124,20 @@ Show answer
 <pre><code># A tibble: 10 × 5
    feature set     MSE  RMSE       R2
    &lt;chr&gt;   &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;
- 1 X_1     test  13.5   3.68 -0.0603 
+ 1 X_1     test  13.8   3.72 -0.142  
  2 X_1     train 12.8   3.58  0.0648 
- 3 X_1_t   test   2.55  1.60  0.800  
+ 3 X_1_t   test   2.58  1.61  0.786  
  4 X_1_t   train  2.27  1.51  0.835  
- 5 X_2     test  11.4   3.38  0.105  
+ 5 X_2     test  10.9   3.30  0.101  
  6 X_2     train 12.9   3.59  0.0582 
- 7 X_3     test  12.6   3.55  0.0105 
+ 7 X_3     test  11.8   3.43  0.0267 
  8 X_3     train 13.7   3.70  0.00105
- 9 X_4     test  12.9   3.59 -0.00775
+ 9 X_4     test  12.5   3.53 -0.0298 
 10 X_4     train 13.5   3.68  0.0145 </code></pre>
 </div>
 </div>
 <p>(If you prefer, you can also write the evaluation pipeline separately for each model and each dataset.)</p>
-<p>The model with the transformed feature <code>X_1_t</code> should be by far the best, then the model with <code>X_2</code>. The models with <code>X_1</code> (untransformed), <code>X_3</code>, and <code>X_4</code> should be barely better than the baseline: <span class="math inline">\(R^2\)</span> close to 0, and possibly even slightly negative on the test set.</p>
+<p>The model with the transformed feature <code>X_1_t</code> should be by far the best, then, on the test set, the model with <code>X_2</code>. The models with <code>X_1</code> (untransformed), <code>X_3</code>, and <code>X_4</code> should be barely better than the baseline: <span class="math inline">\(R^2\)</span> close to 0, and possibly even slightly negative on the test set.</p>
 </div>
 </details>
 <p><span class="q-num">Q4</span> <strong>Do you see any overfitting in these five models?</strong></p>
@@ -1252,7 +1252,7 @@ Show answer
 
 </div>
 <script type="webr-10-contents">
-eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfb3ZlciIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gMjAwXG50ZXN0IDwtIHRpYmJsZShcbiAgWF8xID0gcm91bmQocnVuaWYobiwgMzAsIDExMCkpLFxuICBYXzIgPSByb3VuZChydW5pZihuLCAxMDAwLCAyMDAwKSwgLTEpLFxuICBYXzMgPSByb3VuZChydW5pZihuLCAtNSwgMzApKSxcbiAgWF80ID0gcm91bmQocnVuaWYobiwgMjAsIDcwKSlcbikgfD5cbiAgbXV0YXRlKFkgPSByb3VuZCgwLjAwNSAqIFhfMiAtIDAuMDQgKiBYXzMgKyAwLjAwNyAqIChYXzEgLSA3MCleMiArIHJub3JtKG4sIDAsIDAuNCksIDEpKSB8PlxuICBzZWxlY3QoWSwgWF8xLCBYXzIsIFhfMywgWF80KVxuXG4jIFRoZSB0cmFuc2Zvcm1lZCBmZWF0dXJlIGZyb20gcGFydCAzXG50cmFpbiA8LSBtdXRhdGUodHJhaW4sIFhfMV90ID0gKFhfMSAtIDcwKV4yKVxudGVzdCA8LSBtdXRhdGUodGVzdCwgWF8xX3QgPSAoWF8xIC0gNzApXjIpXG5cbiMgVGhlIGJhc2VsaW5lJ3MgdHJhaW5pbmcgbWVhblxuWV9iYXIgPC0gdHJhaW4gfD4gc3VtbWFyaXplKFlfYmFyID0gbWVhbihZKSkgfD4gcHVsbChZX2JhcikifQ==
+eyJhdHRyIjp7ImF1dG9ydW4iOnRydWUsImVjaG8iOmZhbHNlLCJlZGl0IjpmYWxzZSwiZW52aXIiOiJjYXNlX2Z1ZWxfb3ZlciIsImV2YWwiOnRydWUsImluY2x1ZGUiOmZhbHNlLCJvdXRwdXQiOmZhbHNlfSwiY29kZSI6InNldC5zZWVkKDIwMjYpXG5uIDwtIDgwXG50cmFpbiA8LSB0aWJibGUoXG4gIFhfMSA9IHJvdW5kKHJ1bmlmKG4sIDMwLCAxMTApKSxcbiAgWF8yID0gcm91bmQocnVuaWYobiwgMTAwMCwgMjAwMCksIC0xKSxcbiAgWF8zID0gcm91bmQocnVuaWYobiwgLTUsIDMwKSksXG4gIFhfNCA9IHJvdW5kKHJ1bmlmKG4sIDIwLCA3MCkpXG4pIHw+XG4gIG11dGF0ZShZID0gcm91bmQoMC4wMDUgKiBYXzIgLSAwLjA0ICogWF8zICsgMC4wMDcgKiAoWF8xIC0gNzApXjIgKyBybm9ybShuLCAwLCAwLjQpLCAxKSkgfD5cbiAgc2VsZWN0KFksIFhfMSwgWF8yLCBYXzMsIFhfNClcbm4gPC0gNjBcbnRlc3QgPC0gdGliYmxlKFxuICBYXzEgPSByb3VuZChydW5pZihuLCAzMCwgMTEwKSksXG4gIFhfMiA9IHJvdW5kKHJ1bmlmKG4sIDEwMDAsIDIwMDApLCAtMSksXG4gIFhfMyA9IHJvdW5kKHJ1bmlmKG4sIC01LCAzMCkpLFxuICBYXzQgPSByb3VuZChydW5pZihuLCAyMCwgNzApKVxuKSB8PlxuICBtdXRhdGUoWSA9IHJvdW5kKDAuMDA1ICogWF8yIC0gMC4wNCAqIFhfMyArIDAuMDA3ICogKFhfMSAtIDcwKV4yICsgcm5vcm0obiwgMCwgMC40KSwgMSkpIHw+XG4gIHNlbGVjdChZLCBYXzEsIFhfMiwgWF8zLCBYXzQpXG5cbiMgVGhlIHRyYW5zZm9ybWVkIGZlYXR1cmUgZnJvbSBwYXJ0IDNcbnRyYWluIDwtIG11dGF0ZSh0cmFpbiwgWF8xX3QgPSAoWF8xIC0gNzApXjIpXG50ZXN0IDwtIG11dGF0ZSh0ZXN0LCBYXzFfdCA9IChYXzEgLSA3MCleMilcblxuIyBUaGUgYmFzZWxpbmUncyB0cmFpbmluZyBtZWFuXG5ZX2JhciA8LSB0cmFpbiB8PiBzdW1tYXJpemUoWV9iYXIgPSBtZWFuKFkpKSB8PiBwdWxsKFlfYmFyKSJ9
 </script>
 </div>
 </div>
@@ -1302,11 +1302,11 @@ Show answer
 <pre><code># A tibble: 2 × 4
   set     MSE  RMSE    R2
   &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
-1 test  0.189 0.435 0.985
+1 test  0.223 0.472 0.982
 2 train 0.131 0.362 0.990</code></pre>
 </div>
 </div>
-<p>This model is very good (an <span class="math inline">\(R^2\)</span> close to 1), and the training and test metrics are close to each other. A small gap, with the test error slightly worse than the training error, is normal, because the coefficients were chosen to fit the training set. There is <strong>no real overfitting yet</strong>: six coefficients estimated from 80 observations is not enough flexibility to memorize the noise. Keep these numbers as a reference for the next questions.</p>
+<p>This model is very good (an <span class="math inline">\(R^2\)</span> close to 1), and the training and test metrics are close to each other. A gap, with the test error somewhat worse than the training error, is normal, because the coefficients were chosen to fit the training set. There is <strong>no real overfitting yet</strong>: six coefficients estimated from 80 observations is not enough flexibility to memorize the noise. Keep these numbers as a reference for the next questions.</p>
 </div>
 </details>
 <p><span class="q-num">Q2</span> <strong>Based on your scatterplots from part 3, which feature would you use to try to overfit the model as fast as possible? Why?</strong></p>
@@ -1373,20 +1373,20 @@ Show answer
 <span id="cb23-30"><a href="#cb23-30" aria-hidden="true" tabindex="-1"></a>overfit_X_4 <span class="sc">|&gt;</span> <span class="fu">select</span>(set, degree, RMSE, R2)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code># A tibble: 12 × 4
-   set   degree  RMSE     R2
-   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;
- 1 test       1 0.435  0.985
- 2 test       3 0.446  0.984
- 3 test       5 0.454  0.984
- 4 test      10 0.455  0.984
- 5 test      15 0.586  0.973
- 6 test      20 6.38  -2.19 
- 7 train      1 0.362  0.990
- 8 train      3 0.358  0.991
- 9 train      5 0.356  0.991
-10 train     10 0.352  0.991
-11 train     15 0.331  0.992
-12 train     20 0.273  0.995</code></pre>
+   set   degree  RMSE    R2
+   &lt;chr&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+ 1 test       1 0.472 0.982
+ 2 test       3 0.473 0.981
+ 3 test       5 0.474 0.981
+ 4 test      10 0.468 0.982
+ 5 test      15 0.487 0.980
+ 6 test      20 2.21  0.596
+ 7 train      1 0.362 0.990
+ 8 train      3 0.358 0.991
+ 9 train      5 0.356 0.991
+10 train     10 0.352 0.991
+11 train     15 0.331 0.992
+12 train     20 0.273 0.995</code></pre>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># (log scale on the vertical axis, because the test RMSE can explode)</span></span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>p_X_4 <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(overfit_X_4, <span class="fu">aes</span>(<span class="at">x =</span> degree, <span class="at">y =</span> RMSE, <span class="at">color =</span> set)) <span class="sc">+</span></span>

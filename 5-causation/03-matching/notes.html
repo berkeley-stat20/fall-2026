@@ -79,6 +79,15 @@ function gtag(){dataLayer.push(arguments);}
 gtag('js', new Date());
 gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 </script>
+<link href="../../site_libs/htmltools-fill-0.5.9/fill.css" rel="stylesheet">
+<script src="../../site_libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+<script src="../../site_libs/plotly-binding-4.11.0/plotly.js"></script>
+<script src="../../site_libs/typedarray-0.1/typedarray.min.js"></script>
+<script src="../../site_libs/jquery-3.5.1/jquery.min.js"></script>
+<link href="../../site_libs/crosstalk-1.2.2/css/crosstalk.min.css" rel="stylesheet">
+<script src="../../site_libs/crosstalk-1.2.2/js/crosstalk.min.js"></script>
+<link href="../../site_libs/plotly-htmlwidgets-css-2.11.1/plotly-htmlwidgets.css" rel="stylesheet">
+<script src="../../site_libs/plotly-main-2.11.1/plotly-latest.min.js"></script>
 <script src="../../site_libs/kePrint-0.0.1/kePrint.js"></script>
 <link href="../../site_libs/lightable-0.0.1/lightable.css" rel="stylesheet">
 <link href="../../site_libs/bsTable-3.3.7/bootstrapTable.min.css" rel="stylesheet">
@@ -121,7 +130,9 @@ window.Quarto = {
 <meta property="og:site_name" content="Stat 20">
 <meta name="twitter:title" content="Causal Effects in Observational Studies – Stat 20 (Fall 2026)">
 <meta name="twitter:description" content="Matching">
-<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/assets/stat20-hex.png">
+<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/images/confounder_discover.png">
+<meta name="twitter:image-height" content="2400">
+<meta name="twitter:image-width" content="3720">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -466,12 +477,9 @@ window.Quarto = {
   <li><a href="#matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." id="toc-matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." class="nav-link" data-scroll-target="#matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate.">Matching: similar covariates and opposite treatment to estimate the ATE.</a>
   <ul class="collapse">
   <li><a href="#first-try-exact-matching" id="toc-first-try-exact-matching" class="nav-link" data-scroll-target="#first-try-exact-matching">First try: Exact Matching</a></li>
-  <li><a href="#e.g.-1" id="toc-e.g.-1" class="nav-link" data-scroll-target="#e.g.-1"><strong>E.g.</strong></a></li>
   <li><a href="#try-again-nearest-neighbor-matching" id="toc-try-again-nearest-neighbor-matching" class="nav-link" data-scroll-target="#try-again-nearest-neighbor-matching">Try again: Nearest-neighbor Matching</a></li>
-  <li><a href="#how-to-measure-distances-between-observations" id="toc-how-to-measure-distances-between-observations" class="nav-link" data-scroll-target="#how-to-measure-distances-between-observations">How to measure distances between observations?</a></li>
-  <li><a href="#nearest-neighbor-matching" id="toc-nearest-neighbor-matching" class="nav-link" data-scroll-target="#nearest-neighbor-matching">Nearest-Neighbor Matching</a></li>
-  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides-fill"></i>Slides</a></li></ul></div></nav>
     </div>
@@ -522,6 +530,11 @@ window.Quarto = {
 </ul>
 </div>
 </div>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/squeeze.jpg" class="img-fluid quarto-figure quarto-figure-center figure-img" width="700"></p>
+</figure>
 </div>
 <section id="intro-so-this-time-you-cant-randomize-right" class="level2">
 <h2 class="anchored" data-anchor-id="intro-so-this-time-you-cant-randomize-right">Intro: So, this time you can’t randomize, right?</h2>
@@ -900,6 +913,12 @@ E(Y\mid D=1)-E(Y\mid D=0)&amp;= \frac{1}{10}(85\%+85\%+90\%+90\%+85\%\\
 e.g. is willingness to work a certain jobs a confounder for the impact of sexism on the men/women wage gap?
 -->
 <!--Insert here a picture of a scientist with a magnifying lens, zooming into the rope connecting Y_t Y_c and seeing X = early riser as the connecting variable. -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/confounder_discover.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>ohhh that’s what was keeping treatment assignment tied to the potential outcomes!</figcaption>
+</figure>
+</div>
 <p>But confounders are also the solution to the problems they created! If … we can observe them.</p>
 <p>It shouldn’t be too difficult to find out if students are early risers …</p>
 <details>
@@ -916,7 +935,7 @@ Should I determine if they’re early risers before or after they enroll? Does i
 </section>
 <section id="observing-confounders-solves-confounding-how-a-group_by-saved-my-life" class="level2">
 <h2 class="anchored" data-anchor-id="observing-confounders-solves-confounding-how-a-group_by-saved-my-life">Observing Confounders solves Confounding! (How a <code>group_by</code> saved my life)</h2>
-<p>Assume we have a variable, <span class="math inline">\(X=\)</span> “wake pattern”, which we could collect using a questionnaire, and which takes three values: “early bird”, “normie”, and “night owl”. We would have the following population then, which I have sorted by values of <span class="math inline">\(X\)</span>:</p>
+<p>Assume we have a variable, <span class="math inline">\(X=\)</span> “waking pattern”, which we could collect using a questionnaire, and which takes three values: “early bird”, “normie”, and “night owl”. We would have the following population then, which I have sorted by values of <span class="math inline">\(X\)</span>:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -928,7 +947,7 @@ Should I determine if they’re early risers before or after they enroll? Does i
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: right;">Potential score with prof. B (<span class="math inline">\(Y_t\)</span>)</th>
 <th style="text-align: right;">Potential score with prof. N (<span class="math inline">\(Y_c\)</span>)</th>
@@ -1080,6 +1099,12 @@ Should I determine if they’re early risers before or after they enroll? Does i
 <p>Bingo! I see what’s happening! <strong>Most early birds have both high potential scores and ended up enrolling in treatment!</strong></p>
 <p>Notice another huge thing. Inside each group, e.g.&nbsp;check early birds, now the people who enrolled with prof. B have the same typical scores as the people who enrolled with prof. N. That’s amazing! Wihin an <span class="math inline">\(X\)</span>-group, the treatment <span class="math inline">\(D\)</span> is completely unrelated to the <span class="math inline">\(Y_t\)</span>, <span class="math inline">\(Y_c\)</span>!</p>
 <p>I’ll repeat it. That means that, among people with equal values of <span class="math inline">\(X\)</span>, the controls (<span class="math inline">\(D=0\)</span>) have the same potential outcomes as the treated (<span class="math inline">\(D=1\)</span>)!</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/confounder_conditioning.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>If I keep the value of <span class="math inline">\(X\)</span> fixed to one value at a time, now <span class="math inline">\(Y_t,Y_c\)</span> move around independently of <span class="math inline">\(D\)</span>, like in a Randomized Experiment!</figcaption>
+</figure>
+</div>
 <p>Inside each <span class="math inline">\(X\)</span>-group, you found a tiny Randomized Experiment! Confounding is solved.</p>
 <!--***insert here picture of people ordered by owl, early etc and within each same outcomes are distributed etc -->
 <p>How do we solve it in practice? Take the <span class="math inline">\(X=\)</span> ‘early bird’ group.</p>
@@ -1107,6 +1132,12 @@ Tuta | 'night owl' | 0 | 85% |
 Ziye | 'night owl' | 0 | 80% |
 Layla | 'night owl' | 0 | 80% |
 -->
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/confounder_grouping.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>If I group by the values of <span class="math inline">\(X\)</span>, within each group people are similar, I can directly compare the average <span class="math inline">\(Y\)</span> values and see that the average treatment effect is always negative!</figcaption>
+</figure>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 20%">
@@ -1118,7 +1149,7 @@ Layla | 'night owl' | 0 | 80% |
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: right;">Potential score with prof. B (<span class="math inline">\(Y_t\)</span>)</th>
 <th style="text-align: right;">Potential score with prof. N (<span class="math inline">\(Y_c\)</span>)</th>
@@ -1195,7 +1226,7 @@ Layla | 'night owl' | 0 | 80% |
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Substitute Potential score with prof. B (<span class="math inline">\(Y^\ast_t\)</span>)</th>
 <th style="text-align: center;">Substitute Potential score with prof. N (<span class="math inline">\(Y^\ast_c\)</span>)</th>
@@ -1278,7 +1309,7 @@ Check the boring calculations
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Substitute Potential score with prof. B (<span class="math inline">\(Y^\ast_t\)</span>)</th>
 <th style="text-align: center;">Substitute Potential score with prof. N (<span class="math inline">\(Y^\ast_c\)</span>)</th>
@@ -1645,7 +1676,8 @@ You cannot use **data** to prove that all the counfounders have been observed.
 </section>
 <section id="matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." class="level2">
 <h2 class="anchored" data-anchor-id="matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate.">Matching: similar covariates and opposite treatment to estimate the ATE.</h2>
-<p>Now, remember that populations are great, but completely inaccessible, so we need to learn how to use confounders to estimate the ATE from a sample.</p>
+<p>Now, remember that populations are great, but completely inaccessible, so we need to learn how to use confounders to estimate the <span class="math inline">\(\mbox{ATE}\)</span> <strong>from a sample</strong>.</p>
+<p>That’s where <em>Matching</em> comes in.</p>
 <p>The process of matching can be tedious and look boring and difficult mathematically but it’s unbelievably simple.</p>
 <p>Imagine you have a twin. Same genetics, same age, same socio-economic status, same everything. But one day your twin gets accepted to Stanford (control), while you go to Berkeley (treatment). It seems pretty reasonable that I could use the outcome of your twin as a best-prediction of what your potential outcome in control would have been in a counterfactual world (and vice versa).</p>
 <div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
@@ -1660,7 +1692,7 @@ You cannot use **data** to prove that all the counfounders have been observed.
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Actual score (<span class="math inline">\(Y\)</span>)</th>
 </tr>
@@ -1756,9 +1788,14 @@ You cannot use **data** to prove that all the counfounders have been observed.
 \]</span></p></li>
 </ol>
 </div>
-</section>
-<section id="e.g.-1" class="level3">
-<h3 class="anchored" data-anchor-id="e.g.-1"><strong>E.g.</strong></h3>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/exact-matching.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Exact matching finds all the observations with the same values of <span class="math inline">\(X\)</span> but in the opposite treatment group!</figcaption>
+</figure>
+</div>
+<section id="e.g.-1" class="level4">
+<h4 class="anchored" data-anchor-id="e.g.-1">E.g.</h4>
 <p>For example what would we predict for the missing potential outcome for <span class="math inline">\(i=3\)</span>, “Muhammad”?</p>
 <ul>
 <li><p>First of all, “Muhammad” is a treated (<span class="math inline">\(D_3=1\)</span>) and they have <span class="math inline">\(X_3=\)</span>’early bird’.</p></li>
@@ -1784,7 +1821,7 @@ Want to try and work out the example?
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Predicted Potential score with prof. B (<span class="math inline">\(\hat{Y}_t\)</span>)</th>
 <th style="text-align: center;">Predicted Potential score with prof. N (<span class="math inline">\(\hat{Y}_c\)</span>)</th>
@@ -1897,6 +1934,7 @@ Want to try and work out the example?
 <p>So, <span class="math inline">\(\widehat{\mbox{ATE}} \approx -6.67 \%\)</span>. This is not too bad! We remember that the true population value was <span class="math inline">\(\mbox{ATE}=-8.75 \%\)</span>.</p>
 <p>But… what happens if we don’t find any matches for our observation <span class="math inline">\(i\)</span> in the sample?</p>
 </section>
+</section>
 <section id="try-again-nearest-neighbor-matching" class="level3">
 <h3 class="anchored" data-anchor-id="try-again-nearest-neighbor-matching">Try again: Nearest-neighbor Matching</h3>
 <p>Consider this sample</p>
@@ -1904,7 +1942,7 @@ Want to try and work out the example?
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Actual score (<span class="math inline">\(Y\)</span>)</th>
 </tr>
@@ -1960,16 +1998,15 @@ Which ones?
 <p>Well, at this point things get very open ended and we need to come up with some ideas to find maybe the next best match, if we don’t have exact ones.</p>
 <p>There are many many ways of doing this, enough to fill a book. Here I am only gonna suggest one: nearest-neighbor matching.</p>
 <p>To do that, we need to take a quick break and talk about distances…</p>
-</section>
-<section id="how-to-measure-distances-between-observations" class="level3">
-<h3 class="anchored" data-anchor-id="how-to-measure-distances-between-observations">How to measure distances between observations?</h3>
+<section id="how-to-measure-distances-between-observations" class="level4">
+<h4 class="anchored" data-anchor-id="how-to-measure-distances-between-observations">How to measure distances between observations?</h4>
 <p>The problem we are facing is that, for, e.g., an observation in treatment, we want to find the closest, most similar observation in control.</p>
 <p>Most similar how? Well, most similar meaning that it has the closest value of the covariates. Don’t forget that it would be a huge mistake to ask that the values of <span class="math inline">\(Y\)</span>, or of <span class="math inline">\(D\)</span>, or of a variable measured after treatment, be also similar.</p>
 <p>Okay, but is that helpful? Let’s see a concrete example</p>
 <p>Imagine we have a study where we measure covariates <span class="math inline">\(X_1 = \mbox{age}, X_2 = \mbox{height}, X_3 = \mbox{income}\)</span>.</p>
 <p>Pick observation <span class="math inline">\(i\)</span> with covariates <span class="math inline">\(\left( X_{i1}=34\mbox{ years}, X_{i2}=179\mbox{ cm}, X_{i3}= \mbox{ \$} 110000 \right)\)</span>, and observation <span class="math inline">\(j\)</span> with covariates <span class="math inline">\(\left( X_{j1}=28\mbox{ years}, X_{j2}=186\mbox{ cm}, X_{j3}= \mbox{ \$} 85000 \right)\)</span>.</p>
 <p>How would you measure the similarity or maybe the distance between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>?</p>
-<p>Should the difference in <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_{i1} - X_{j1} = 6\mbox{ years}\)</span> count for more or less than the one in <span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_{i2} - X_{j2} = -7\mbox{ cm}\)</span>? What about <span class="math inline">\(X_{i3} - X_{j3} = 25000\mbox{ \$}\)</span></p>
+<p>Should the difference in <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_{i1} - X_{j1} = 6\mbox{ years}\)</span> count for more or less than the one in <span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_{i2} - X_{j2} = -7\mbox{ cm}\)</span>? What about <span class="math inline">\(X_{i3} - X_{j3} = \mbox{ \$} 25000\)</span>?</p>
 <p>Do years count more or less than centimeters? What does it even mean?</p>
 <p>Clearly this question doesn’t make a lot of sense in absolute terms. We must make some choices, and the bad news is that there are countless ways of making valid choices. Maybe enough to fill a quarter of a book.</p>
 <p>We don’t have the time to go over those and instead I’m going to just propose the most intuitive one: <em>Scaled Euclidean Distance</em>.</p>
@@ -1991,6 +2028,7 @@ d_{ij} = \sqrt{\sum^q_{k=1}(Z_{ik} - Z_{jk})^2}
 \]</span></p>
 </div>
 <p>This might seem awful but it’s literally just the usual notion of distance we use between points on a line (if there’s only one covariate, <span class="math inline">\(q=1\)</span>), plane (if there are two covariates, <span class="math inline">\(q=2\)</span>), or in 3-D space (if there are three covariates, <span class="math inline">\(q=3\)</span>) .</p>
+</section>
 <section id="e.g.-2" class="level4">
 <h4 class="anchored" data-anchor-id="e.g.-2">E.g.</h4>
 <p>Continuing the example above, assume that we calculated <span class="math inline">\(s(X_1) = 3.76 \mbox{ years}\)</span>, <span class="math inline">\(s(X_2) = 16.77 \mbox{ cm}\)</span>, and <span class="math inline">\(s(X_3) =  \mbox{ \$} 37822\)</span>.</p>
@@ -2003,10 +2041,48 @@ d_{ij} &amp;= \sqrt{ ( 9.04-7.45)^2 +(10.67-11.09)^2 + (2.91-2.25)^2   } =\\
 \end{aligned}
 \]</span></p>
 <p>Is that far? Is that close? Not sure. You’ll have to actually conduct the matching over the whole sample to know.</p>
+<div class="cell">
+<div id="fig-original-units" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-original-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-5b88e7219f6cee77dd02" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-5b88e7219f6cee77dd02">{"x":{"visdat":{"139424ecbb8b":["function () ","plotlyVisDat"],"13945093b66":["function () ","data"],"13947752f0c5":["function () ","data"],"13946cf95135":["function () ","data"],"139444951401":["function () ","data"]},"cur_data":"139444951401","attrs":{"13945093b66":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#D8574E","opacity":0.34999999999999998},"name":"treated","hoverinfo":"skip","inherit":true},"13947752f0c5":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#4C7CC9","opacity":0.34999999999999998},"name":"control","hoverinfo":"skip","inherit":true},"13946cf95135":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"i","showlegend":false,"inherit":true},"139444951401":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"j","showlegend":false,"inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Age (years)"},"yaxis":{"title":"Height (cm)"},"zaxis":{"title":"Income ($)"},"aspectmode":"cube"},"legend":{"orientation":"h"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[36.149118881155381,29.752777350302232,38.427221089672933,27.021492406083425,30.262542000212058,33.979660031194626,21.325598131759953,28.71723175787972,30.207175448802332,29.863919129594979,31.822410265112151,31.34597269897667,29.59840313442372,36.736351269639464,26.331027689238425,30.295971706693301,35.446396892204717,31.999301856428414,31.582276933534999,33.319794655276496,32.761857116661155,31.367708277707738,34.537950713342184,33.249168451796642,31.010596121731279,26.51131839919961,29.715337855155607,27.701483363196914,22.843947775160277,29.651875817577277],"y":[173.80801526810106,206.16784292399248,205.55874199553557,197.53904041168403,158.0257490935231,144.35308294392348,161.317572801165,199.99529303952988,179.2566726785937,185.26890319152741,163.02106435058852,150.05022898876717,187.64064446384677,171.07232335931806,158.92148394224375,178.00855869873266,193.48033620140643,193.48004939836176,196.06641922097256,170.85234282312001,197.37753917484494,177.12906267710503,181.09252416144665,201.60100941056172,190.76958488292937,178.68966240458786,201.49530401648263,170.37207036553457,163.02511116891648,184.11283869842586],"z":[102081.72648289757,96624.812571378076,83195.517247551747,62351.635916130821,150522.90242141549,28845.38273417078,149197.83056211099,54033.856279213862,138283.01308162059,43480.260502985628,127490.61504979517,71461.987211515981,141804.37344810812,70488.93025868223,147328.89711509307,116126.55877699674,93161.662025155354,79739.597526730009,41648.912146584618,98321.714984816397,89329.32109395611,181418.60877648223,103717.68961050782,103508.34313407571,107609.79800164193,72424.172691004016,98054.987988614346,104358.98236930916,151145.02180664201,160915.9086731096],"type":"scatter3d","mode":"markers","marker":{"color":"#D8574E","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(31,119,180,1)"}},"name":"treated","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"frame":null},{"x":[37.993464127698068,22.952649412472745,32.051318126786789,29.260415213827077,29.796055284201447,30.999278003988039,34.670811707643139,34.005424771861037,27.895506517361277,30.598921145667664,32.013826151935149,29.227664845556596,34.423374040603889,32.564386918681606,33.324446163309226,30.434551287853523,29.64402791262253,28.475416461324734,32.024620960780638,24.583949888487577,33.089160234247203,36.244722473775063,26.616614395942705,24.456463927503385,27.904323106545338,26.687627148926801,24.761413681771394,36.941056912558125,29.752883917090763,28.689402686030927],"y":[186.63465059993257,178.61858532229374,191.62881551632336,201.23290072598769,187.60134755700054,180.10967262762921,185.48094174867381,143.86887127280986,162.49731016398962,157.20764907633088,155.49064166208143,193.62650844273904,148.698360518577,202.01756804850646,148.58406175661446,164.08361319265646,162.75519364218943,178.91646036323039,155.57976721816362,189.53637264833165,168.66865905480807,168.03972065026159,178.83168320817236,197.47203197760251,169.80881189115186,175.34170007544941,177.57865421746575,206.1323111756239,165.93558442164033,167.50319779605837],"z":[131608.47816315823,55829.659409593805,121547.03523991806,25534.187722494025,134751.17083979672,107778.61786640313,75039.454506567956,83741.773575982326,100562.87098258693,150329.79410778778,130132.84796194881,102421.10844697736,141544.05868613502,102558.89194955301,127478.89857872369,19124.599798813841,75462.591589528529,118210.7753451009,150315.97949041339,102205.39898229865,108286.94405967931,109623.4500756489,112566.90541180983,67543.753657366062,41227.388185488497,35309.14301963232,31426.189695228226,104384.14324297014,142267.71912021283,74071.588688710297],"type":"scatter3d","mode":"markers","marker":{"color":"#4C7CC9","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(255,127,14,1)"}},"name":"control","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"frame":null},{"x":[34],"y":[179],"z":[110000],"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(44,160,44,1)"}},"name":"i","showlegend":false,"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"frame":null},{"x":[28],"y":[186],"z":[85000],"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(214,39,40,1)"}},"name":"j","showlegend":false,"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"line":{"color":"rgba(214,39,40,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-original-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: The data in original units, with observations i and j highlighted.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="fig-scaled-units" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scaled-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-a76408046da607ff2f07" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-a76408046da607ff2f07">{"x":{"visdat":{"1394641814":["function () ","plotlyVisDat"],"139428d4aff2":["function () ","data"],"1394612dac4f":["function () ","data"],"1394471f83f0":["function () ","data"],"13947b7c7e89":["function () ","data"]},"cur_data":"13947b7c7e89","attrs":{"139428d4aff2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#D8574E","opacity":0.34999999999999998},"name":"treated","hoverinfo":"skip","inherit":true},"1394612dac4f":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#4C7CC9","opacity":0.34999999999999998},"name":"control","hoverinfo":"skip","inherit":true},"1394471f83f0":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"i","showlegend":false,"inherit":true},"13947b7c7e89":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"j","showlegend":false,"inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Z age"},"yaxis":{"title":"Z height"},"zaxis":{"title":"Z income"},"aspectmode":"data"},"legend":{"orientation":"h"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[9.6142912971005465,7.9131076274365437,10.220179875166929,7.1866896708762331,8.048685643966083,9.0372977219827675,5.6717983416886621,7.6376918694561002,8.0339602462290305,7.9426671153153912,8.4635512990089303,8.3368370197268415,7.8720499550463261,9.7704727869050263,7.0030523064374988,8.0575766749520348,9.4273939642814177,8.5105977371949741,8.3996849622521168,8.8617986188979945,8.7134084454204448,8.342617857321212,9.1857818182139965,8.8430147338551528,8.2476396006012926,7.0510027809546383,7.9031501451106418,7.3675414134201258,6.0756216218768095,7.8862716558287449],"y":[10.364258279162996,12.293890875090888,12.257569884192581,11.779351095440871,9.4231539082770368,8.6078460346980492,9.6194469909800748,11.925818659635762,10.689164426845045,11.047676718546851,9.7210270381796438,8.947569683068302,11.189104828635742,10.20112761185109,9.4765670222089096,10.614738770300033,11.537328547463687,11.53731144525568,11.691537962402332,10.188010063215438,11.769720696472087,10.562293985693382,10.798637162616881,12.021568324383868,11.375685099939467,10.655353322577668,12.015265059232107,10.159371178023028,9.7212683519665539,10.97874001861738],"z":[2.6990040578703449,2.554725220725993,2.1996594922930104,1.6485547820420701,3.9797712914454486,0.762661523592016,3.9447368690424165,1.4286356861765495,3.6561530285673709,1.1496024173775987,3.3708059141949582,1.8894291869140176,3.7492565275561534,1.8637019117716127,3.8953229422684008,3.0703443619573147,2.4631607684061447,2.1082862203907689,1.101182226853797,2.5995907089722885,2.3618350553640335,4.7966426326356491,2.7422583333619142,2.7367232879736902,2.8451642765044625,1.9148690242192499,2.592538543321333,2.7592138827821886,3.996219903778504,4.2545586310923129],"type":"scatter3d","mode":"markers","marker":{"color":"#D8574E","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(31,119,180,1)"}},"name":"treated","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"frame":null},{"x":[10.104817013950811,6.1045321247587667,8.5244320875441009,7.7821580178679799,7.9246179125035647,8.244629411576323,9.2211177915590543,9.0441501634703609,7.4191441960121765,8.1381497081196859,8.5144606476118501,7.7734476650188578,9.1553087792671803,8.6608888802240376,8.8630357431926274,8.0944335749911431,7.8841844114741875,7.5733781939605027,8.5173316563652932,6.538396032232356,8.8004586312152036,9.639718218058615,7.0790075129215468,6.5044896134003389,7.4214890735440768,7.0978942054365906,6.5855946543876662,9.8249167053764737,7.9131359701508135,7.6302903943561988],"y":[11.129116914863312,10.651114960857184,11.426921449380128,11.999617820686767,11.186761534562114,10.740029237482689,11.06032068302695,8.578972252246384,9.6897953158892154,9.3743701979096574,9.2719841929773228,11.54604487081666,8.8669570947311325,12.046407922865079,8.8601414027842385,9.784387353389679,9.7051730357824475,10.668877397499829,9.277298794154289,11.302148041866058,10.057795915496818,10.02029200604621,10.663822093635744,11.775355349234163,10.12578379543066,10.455712665991289,10.589103352552772,12.2917720992874,9.8948213176298232,9.9882988817644662],"z":[3.4796807308310531,1.4761160737348826,3.2136598060928172,0.67511472084066493,3.5627723925723713,2.8496278128859314,1.9840161328730614,2.2141023127454886,2.6588460658388922,3.9746655772295258,3.440665600129404,2.7079771946870776,3.7423738990672368,2.711620140837891,3.3704961349224538,0.50564752615927522,1.9952037248475893,3.1254502968646385,3.9743003237249463,2.7022739141828396,2.8630677742349793,2.8984045116193569,2.9762284098837486,1.7858325038768619,1.0900372852399949,0.93356101599514141,0.83089712951744155,2.7598791272137855,3.7615072201364437,1.9584261094685351],"type":"scatter3d","mode":"markers","marker":{"color":"#4C7CC9","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(255,127,14,1)"}},"name":"control","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"frame":null},{"x":[9.0427073803955142],"y":[10.673858907533715],"z":[2.9083603559103004],"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(44,160,44,1)"}},"name":"i","showlegend":false,"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"frame":null},{"x":[7.4469354897374824],"y":[11.091272384364641],"z":[2.2473693659306866],"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(214,39,40,1)"}},"name":"j","showlegend":false,"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"line":{"color":"rgba(214,39,40,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scaled-units-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: The same data after dividing each variable by its pooled standard deviation.
+</figcaption>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div id="fig-scaled-distance" class="cell-output-display quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-scaled-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="plotly html-widget html-fill-item" id="htmlwidget-6a8d221b54928119b2bc" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-6a8d221b54928119b2bc">{"x":{"visdat":{"13946ed49faa":["function () ","plotlyVisDat"],"139417345756":["function () ","data"],"139469e74e65":["function () ","data"],"13946cbe9aa4":["function () ","data"],"139441e5335c":["function () ","data"]},"cur_data":"139441e5335c","attrs":{"139417345756":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#D8574E","opacity":0.34999999999999998},"name":"treated","hoverinfo":"skip","inherit":true},"139469e74e65":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers","marker":{"size":3.5,"color":"#4C7CC9","opacity":0.34999999999999998},"name":"control","hoverinfo":"skip","inherit":true},"13946cbe9aa4":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"i","showlegend":false,"inherit":true},"139441e5335c":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":{},"y":{},"z":{},"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"size":8,"color":"#2E9B5A"},"name":"j","showlegend":false,"inherit":true},"139441e5335c.1":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":[9.0399999999999991,7.4500000000000002],"y":[10.67,11.09],"z":[2.9100000000000001,2.25],"type":"scatter3d","mode":"lines","line":{"color":"black","width":5,"dash":"dash"},"name":"distance","hoverinfo":"skip","showlegend":false,"inherit":true},"139441e5335c.2":{"alpha_stroke":1,"sizes":[10,100],"spans":[1,20],"x":8.2449999999999992,"y":10.879999999999999,"z":2.8300000000000001,"type":"scatter3d","mode":"text","text":"d<sub>ij<\/sub> = 1.77","textfont":{"size":18,"color":"black"},"showlegend":false,"hoverinfo":"skip","inherit":true}},"layout":{"margin":{"b":40,"l":60,"t":25,"r":10},"scene":{"xaxis":{"title":"Z age"},"yaxis":{"title":"Z height"},"zaxis":{"title":"Z income"},"aspectmode":"data"},"legend":{"orientation":"h"},"hovermode":"closest","showlegend":true},"source":"A","config":{"modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false},"data":[{"x":[9.6142912971005465,7.9131076274365437,10.220179875166929,7.1866896708762331,8.048685643966083,9.0372977219827675,5.6717983416886621,7.6376918694561002,8.0339602462290305,7.9426671153153912,8.4635512990089303,8.3368370197268415,7.8720499550463261,9.7704727869050263,7.0030523064374988,8.0575766749520348,9.4273939642814177,8.5105977371949741,8.3996849622521168,8.8617986188979945,8.7134084454204448,8.342617857321212,9.1857818182139965,8.8430147338551528,8.2476396006012926,7.0510027809546383,7.9031501451106418,7.3675414134201258,6.0756216218768095,7.8862716558287449],"y":[10.364258279162996,12.293890875090888,12.257569884192581,11.779351095440871,9.4231539082770368,8.6078460346980492,9.6194469909800748,11.925818659635762,10.689164426845045,11.047676718546851,9.7210270381796438,8.947569683068302,11.189104828635742,10.20112761185109,9.4765670222089096,10.614738770300033,11.537328547463687,11.53731144525568,11.691537962402332,10.188010063215438,11.769720696472087,10.562293985693382,10.798637162616881,12.021568324383868,11.375685099939467,10.655353322577668,12.015265059232107,10.159371178023028,9.7212683519665539,10.97874001861738],"z":[2.6990040578703449,2.554725220725993,2.1996594922930104,1.6485547820420701,3.9797712914454486,0.762661523592016,3.9447368690424165,1.4286356861765495,3.6561530285673709,1.1496024173775987,3.3708059141949582,1.8894291869140176,3.7492565275561534,1.8637019117716127,3.8953229422684008,3.0703443619573147,2.4631607684061447,2.1082862203907689,1.101182226853797,2.5995907089722885,2.3618350553640335,4.7966426326356491,2.7422583333619142,2.7367232879736902,2.8451642765044625,1.9148690242192499,2.592538543321333,2.7592138827821886,3.996219903778504,4.2545586310923129],"type":"scatter3d","mode":"markers","marker":{"color":"#D8574E","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(31,119,180,1)"}},"name":"treated","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(31,119,180,1)"},"error_x":{"color":"rgba(31,119,180,1)"},"line":{"color":"rgba(31,119,180,1)"},"frame":null},{"x":[10.104817013950811,6.1045321247587667,8.5244320875441009,7.7821580178679799,7.9246179125035647,8.244629411576323,9.2211177915590543,9.0441501634703609,7.4191441960121765,8.1381497081196859,8.5144606476118501,7.7734476650188578,9.1553087792671803,8.6608888802240376,8.8630357431926274,8.0944335749911431,7.8841844114741875,7.5733781939605027,8.5173316563652932,6.538396032232356,8.8004586312152036,9.639718218058615,7.0790075129215468,6.5044896134003389,7.4214890735440768,7.0978942054365906,6.5855946543876662,9.8249167053764737,7.9131359701508135,7.6302903943561988],"y":[11.129116914863312,10.651114960857184,11.426921449380128,11.999617820686767,11.186761534562114,10.740029237482689,11.06032068302695,8.578972252246384,9.6897953158892154,9.3743701979096574,9.2719841929773228,11.54604487081666,8.8669570947311325,12.046407922865079,8.8601414027842385,9.784387353389679,9.7051730357824475,10.668877397499829,9.277298794154289,11.302148041866058,10.057795915496818,10.02029200604621,10.663822093635744,11.775355349234163,10.12578379543066,10.455712665991289,10.589103352552772,12.2917720992874,9.8948213176298232,9.9882988817644662],"z":[3.4796807308310531,1.4761160737348826,3.2136598060928172,0.67511472084066493,3.5627723925723713,2.8496278128859314,1.9840161328730614,2.2141023127454886,2.6588460658388922,3.9746655772295258,3.440665600129404,2.7079771946870776,3.7423738990672368,2.711620140837891,3.3704961349224538,0.50564752615927522,1.9952037248475893,3.1254502968646385,3.9743003237249463,2.7022739141828396,2.8630677742349793,2.8984045116193569,2.9762284098837486,1.7858325038768619,1.0900372852399949,0.93356101599514141,0.83089712951744155,2.7598791272137855,3.7615072201364437,1.9584261094685351],"type":"scatter3d","mode":"markers","marker":{"color":"#4C7CC9","size":3.5,"opacity":0.34999999999999998,"line":{"color":"rgba(255,127,14,1)"}},"name":"control","hoverinfo":["skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip","skip"],"error_y":{"color":"rgba(255,127,14,1)"},"error_x":{"color":"rgba(255,127,14,1)"},"line":{"color":"rgba(255,127,14,1)"},"frame":null},{"x":[9.0427073803955142],"y":[10.673858907533715],"z":[2.9083603559103004],"type":"scatter3d","mode":"markers+text","text":"i","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(44,160,44,1)"}},"name":"i","showlegend":false,"error_y":{"color":"rgba(44,160,44,1)"},"error_x":{"color":"rgba(44,160,44,1)"},"line":{"color":"rgba(44,160,44,1)"},"frame":null},{"x":[7.4469354897374824],"y":[11.091272384364641],"z":[2.2473693659306866],"type":"scatter3d","mode":"markers+text","text":"j","textposition":"top center","textfont":{"size":18,"color":"#2E9B5A"},"marker":{"color":"#2E9B5A","size":8,"line":{"color":"rgba(214,39,40,1)"}},"name":"j","showlegend":false,"error_y":{"color":"rgba(214,39,40,1)"},"error_x":{"color":"rgba(214,39,40,1)"},"line":{"color":"rgba(214,39,40,1)"},"frame":null},{"x":[9.0399999999999991,7.4500000000000002],"y":[10.67,11.09],"z":[2.9100000000000001,2.25],"type":"scatter3d","mode":"lines","line":{"color":"black","width":5,"dash":"dash"},"name":"distance","hoverinfo":["skip","skip"],"showlegend":false,"marker":{"color":"rgba(148,103,189,1)","line":{"color":"rgba(148,103,189,1)"}},"error_y":{"color":"rgba(148,103,189,1)"},"error_x":{"color":"rgba(148,103,189,1)"},"frame":null},{"x":[8.2449999999999992],"y":[10.879999999999999],"z":[2.8300000000000001],"type":"scatter3d","mode":"text","text":"d<sub>ij<\/sub> = 1.77","textfont":{"size":18,"color":"black"},"showlegend":false,"hoverinfo":"skip","marker":{"color":"rgba(140,86,75,1)","line":{"color":"rgba(140,86,75,1)"}},"error_y":{"color":"rgba(140,86,75,1)"},"error_x":{"color":"rgba(140,86,75,1)"},"line":{"color":"rgba(140,86,75,1)"},"frame":null}],"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-scaled-distance-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: The scaled Euclidean distance between i and j is the length of the dashed line.
+</figcaption>
+</figure>
+</div>
+</div>
 </section>
-</section>
-<section id="nearest-neighbor-matching" class="level3">
-<h3 class="anchored" data-anchor-id="nearest-neighbor-matching">Nearest-Neighbor Matching</h3>
+<section id="nearest-neighbor-matching" class="level4">
+<h4 class="anchored" data-anchor-id="nearest-neighbor-matching">Nearest-Neighbor Matching</h4>
 <p>Now we’re all set to define our closest match and use it as our best approximation of the missing potential outcome!</p>
 <div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
 <p><strong>def: Nearest-Neighbor Matching</strong></p>
@@ -2035,7 +2111,13 @@ d_{ij} &amp;= \sqrt{ ( 9.04-7.45)^2 +(10.67-11.09)^2 + (2.91-2.25)^2   } =\\
 \]</span></p></li>
 </ol>
 </div>
-<p>It’s funny how, in a way, nearest-neighbor matcxhing is easier than exact matching because it only looks at one single match for each observation.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="images/nn-matching.png" class="img-fluid figure-img" width="700"></p>
+<figcaption>Nearest-neighbor matching finds the one most similar observation in the opposite treatment group!</figcaption>
+</figure>
+</div>
+<p>It’s funny how, in a way, nearest-neighbor matching is easier than exact matching because it only looks at one single match for each observation.</p>
 <details>
 <summary>
 Want to try and work out the example?
@@ -2053,7 +2135,7 @@ Want to try and work out the example?
 <thead>
 <tr class="header">
 <th style="text-align: center;">Name</th>
-<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">Waking pattern (X)</th>
 <th style="text-align: center;">D</th>
 <th style="text-align: center;">Predicted Potential score with prof. B (<span class="math inline">\(\hat{Y}_t\)</span>)</th>
 <th style="text-align: center;">Predicted Potential score with prof. N (<span class="math inline">\(\hat{Y}_c\)</span>)</th>
@@ -2122,6 +2204,7 @@ Want to try and work out the example?
 \]</span></p>
 </div>
 </details>
+<p><strong>N.B</strong> The same treatment observation could end up being the best match for several control observation, and vice versa, which gives them a higher weight in the final estimate.</p>
 <p>The estimate we just got is terrible, but that’s because we have a tiny sample with a very undefined matching strategy. If your data is bad you won’t get good results, no matter the fancy technique. Garbage in, garbage out.</p>
 <p>That’s why we’ll need to demo this technique with much nicer datasets. See you in the tutorial.</p>
 <!--
@@ -2393,8 +2476,10 @@ Notice that if we had been able to randomly assign college graduation or smoking
 <!-- You need to assume
 that unobserved variables are not present.  MENTION SENSITIVITY ANALYSIS HERE OR LATER?-->
 </section>
-<section id="summary" class="level3">
-<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+</section>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
 <p>We don’t need to give up on evaluating causal claims just because we are unable to assign treatments at random as in an experiment. We can still squeeze out one last drop, sometimes.</p>
 <p>We saw how the Confounding problem is created by Confounders: covariates that bias the potential outcomes between treatment and control.</p>
 <p>At the same time, we saw that if we measure all the confounders, we can attempt to approximate a Random Experiment by finding similar individuals with different treatment status in the same data set by matching observations on their covariates.</p>
@@ -2404,7 +2489,6 @@ that unobserved variables are not present.  MENTION SENSITIVITY ANALYSIS HERE OR
 </div>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->

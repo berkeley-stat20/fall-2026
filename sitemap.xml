@@ -2,550 +2,550 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/tutorials.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.778Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/office-hours.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.778Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/license.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/glossary-fns.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/types-of-claims.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/reading-cdfs.html</loc>
-    <lastmod>2026-11-29T11:18:45.011Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.776Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/prediction-case-studies.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.776Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/mutually-exclusive-vs-independent.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/ev-var-sd.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/data-wrangling.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/data-types-data-frames.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/coding-basics.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/box-models.html</loc>
-    <lastmod>2026-11-29T11:18:45.009Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.774Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/assets/quiz-slides.html</loc>
-    <lastmod>2026-11-29T11:18:45.003Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.769Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.748Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.555Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/labs/taste-test/part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.748Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.554Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/04-time/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.737Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.544Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/02-experiments/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.730Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.482Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/01-defining-causality/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.716Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.470Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.689Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.446Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/labs/cancer/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.689Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.446Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/labs/baseball/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.669Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.428Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/05-logistic-regression/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.590Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.357Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/05-logistic-regression/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.590Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.357Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/03-overfitting/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.563Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.339Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/02-improving-predictions-overfitting/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.561Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.337Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/02-improving-predictions-overfitting/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.561Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.337Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/01-method-of-least-squares/tutorial-alt.html</loc>
-    <lastmod>2026-11-29T11:18:44.549Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.327Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/01-method-of-least-squares/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.549Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.327Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/review-lab/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.520Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.302Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/prob-distributions/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.517Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.299Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/peoples-park/part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.512Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.295Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/peoples-park/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.512Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.295Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/elections/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.498Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.283Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/elections/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.498Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.283Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/12-wrong-by-design/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.487Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.273Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/11-hypothesis-tests-2/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.471Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.259Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/10-hypothesis-tests/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.468Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.258Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/09-bootstrapping/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.460Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.250Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/09-bootstrapping/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.460Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.250Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/08-confidence-intervals/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.444Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.235Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/07-from-samps-to-pops/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.442Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.232Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/06-normal-approx/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.420Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.213Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/05-ev-se/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.417Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.210Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/04-random-variables/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.412Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.207Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/04-random-variables/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.412Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.207Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/03-probability-dsns/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.408Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.203Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/02-computing-probs/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.402Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.198Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/02-computing-probs/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.402Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.198Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/01-prob-foundations/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.378Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.178Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.355Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.159Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/labs/flights/part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.355Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.159Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/labs/class-survey/part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.343Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.151Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/06-multiple-linear-regression/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.298Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.114Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/06-data-visualization/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.294Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.110Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/06-data-visualization/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.294Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.110Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/05-summarizing-associations/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.284Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.102Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/04-data-wrangling/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.277Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.096Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/04-data-wrangling/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.277Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.096Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/03-a-grammar-of-graphics/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.261Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.082Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/02-summarizing-numerical-data/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.226Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.052Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/02-summarizing-numerical-data/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.226Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.052Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/01-summarizing-categorical-data/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.215Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.043Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.167Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.001Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.977Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/tutorial-part-3.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.977Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.976Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/01-understanding-the-world/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.090Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.928Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/01-understanding-the-world/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.090Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.928Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.976Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/tutorial-part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.976Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/02-taxonomy-of-data/tutorial-part-ex.html</loc>
-    <lastmod>2026-11-29T11:18:44.139Z</lastmod>
+    <lastmod>2026-11-29T23:40:15.977Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/1-questions-and-data/labs/unvotes/part-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.167Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.001Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/01-summarizing-categorical-data/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.215Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.042Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/01-summarizing-categorical-data/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.215Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.043Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/02-summarizing-numerical-data/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.226Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.052Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/03-a-grammar-of-graphics/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.261Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.082Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/03-a-grammar-of-graphics/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.261Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.082Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/04-data-wrangling/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.277Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.096Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/05-summarizing-associations/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.284Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.102Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/05-summarizing-associations/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.284Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.102Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/06-data-visualization/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.294Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.110Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/06-multiple-linear-regression/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.298Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.114Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/labs/class-survey/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.343Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.151Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/labs/flights/part-1.html</loc>
-    <lastmod>2026-11-29T11:18:44.355Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.159Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/2-summarizing-data/labs/flights/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.355Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.159Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/01-prob-foundations/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.378Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.178Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/01-prob-foundations/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.378Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.178Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/02-computing-probs/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.402Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.198Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/03-probability-dsns/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.408Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.203Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/03-probability-dsns/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.408Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.203Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/04-random-variables/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.412Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.207Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/05-ev-se/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.416Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.210Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/06-normal-approx/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.420Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.213Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/06-normal-approx/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.420Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.213Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/07-from-samps-to-pops/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.442Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.232Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/08-confidence-intervals/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.444Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.235Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/09-bootstrapping/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.460Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.250Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/10-hypothesis-tests/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.468Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.258Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/10-hypothesis-tests/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.468Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.258Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/11-hypothesis-tests-2/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.471Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.259Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/12-wrong-by-design/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.487Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.273Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/elections/learning-objectives.html</loc>
-    <lastmod>2026-11-29T11:18:44.498Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.283Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/peoples-park/lab-2.html</loc>
-    <lastmod>2026-11-29T11:18:44.512Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.295Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/peoples-park/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.515Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.298Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/labs/prob-foundations/lab.html</loc>
-    <lastmod>2026-11-29T11:18:44.520Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.302Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/3-generalization/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.520Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.302Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/01-method-of-least-squares/notes-alt.html</loc>
-    <lastmod>2026-11-29T11:18:44.549Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.327Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/01-method-of-least-squares/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.549Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.327Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/01-method-of-least-squares/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.549Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.327Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/02-improving-predictions-overfitting/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.561Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.337Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/03-overfitting/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.563Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.339Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/03-overfitting/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.563Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.339Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/05-logistic-regression/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.590Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.357Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/labs/baseball/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.669Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.428Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/4-prediction/labs/cancer/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.689Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.446Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/01-defining-causality/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.717Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.470Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/02-experiments/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.730Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.482Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/02-experiments/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.730Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.483Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/notes.html</loc>
-    <lastmod>2026-11-29T11:18:44.733Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.540Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/tutorial.html</loc>
-    <lastmod>2026-11-29T11:18:44.733Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.540Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/04-time/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.737Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.544Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/5-causation/labs/taste-test/slides.html</loc>
-    <lastmod>2026-11-29T11:18:44.748Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.554Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/assets/final-exam-slide.html</loc>
-    <lastmod>2026-11-29T11:18:45.002Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.769Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras.html</loc>
-    <lastmod>2026-11-29T11:18:45.009Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.774Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/causation-extra-practice.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/coding-probability.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/data-visualization.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/distributions-parameters-probabilities.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/intro-prob.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/numerical-associations.html</loc>
-    <lastmod>2026-11-29T11:18:45.010Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.775Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/prediction-extra-practice.html</loc>
-    <lastmod>2026-11-29T11:18:45.011Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.776Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/extras/summarization_code.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/glossary-defs.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/index.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.777Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/notes.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.778Z</lastmod>
   </url>
   <url>
     <loc>https://stat20.berkeley.edu/fall-2026/syllabus.html</loc>
-    <lastmod>2026-11-29T11:18:45.012Z</lastmod>
+    <lastmod>2026-11-29T23:40:16.778Z</lastmod>
   </url>
 </urlset>
