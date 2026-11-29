@@ -116,12 +116,12 @@ window.Quarto = {
 
 <link rel="stylesheet" href="../../site_libs/quarto-contrib/quarto-project/stat20/stat20notes/sidebar.css">
 <meta property="og:title" content="Causal Effects in Observational Studies – Stat 20 (Fall 2026)">
-<meta property="og:description" content="Natural experiments and matching">
+<meta property="og:description" content="Matching">
 <meta property="og:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/assets/stat20-hex.png">
 <meta property="og:site_name" content="Stat 20">
 <meta name="twitter:title" content="Causal Effects in Observational Studies – Stat 20 (Fall 2026)">
-<meta name="twitter:description" content="Natural experiments and matching">
-<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/images/nba_foul.jpg">
+<meta name="twitter:description" content="Matching">
+<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/assets/stat20-hex.png">
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
@@ -457,14 +457,21 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#causal-claims-without-randomization" id="toc-causal-claims-without-randomization" class="nav-link active" data-scroll-target="#causal-claims-without-randomization">Causal claims without randomization</a></li>
-  <li><a href="#natural-experiments" id="toc-natural-experiments" class="nav-link" data-scroll-target="#natural-experiments">Natural experiments</a></li>
-  <li><a href="#similar-units-with-different-treatments" id="toc-similar-units-with-different-treatments" class="nav-link" data-scroll-target="#similar-units-with-different-treatments">Similar units with different treatments</a>
+  <li><a href="#intro-so-this-time-you-cant-randomize-right" id="toc-intro-so-this-time-you-cant-randomize-right" class="nav-link active" data-scroll-target="#intro-so-this-time-you-cant-randomize-right">Intro: So, this time you can’t randomize, right?</a></li>
+  <li><a href="#facing-our-enemy-the-confounder" id="toc-facing-our-enemy-the-confounder" class="nav-link" data-scroll-target="#facing-our-enemy-the-confounder">Facing our enemy: the Confounder</a>
   <ul class="collapse">
-  <li><a href="#siblings" id="toc-siblings" class="nav-link" data-scroll-target="#siblings">Siblings</a></li>
-  <li><a href="#matching" id="toc-matching" class="nav-link" data-scroll-target="#matching">Matching</a></li>
+  <li><a href="#who-is-creating-the-confounding-problem" id="toc-who-is-creating-the-confounding-problem" class="nav-link" data-scroll-target="#who-is-creating-the-confounding-problem">Who is creating the Confounding Problem?</a></li>
   </ul></li>
-  <li><a href="#unobserved-confounding" id="toc-unobserved-confounding" class="nav-link" data-scroll-target="#unobserved-confounding">Unobserved confounding</a></li>
+  <li><a href="#observing-confounders-solves-confounding-how-a-group_by-saved-my-life" id="toc-observing-confounders-solves-confounding-how-a-group_by-saved-my-life" class="nav-link" data-scroll-target="#observing-confounders-solves-confounding-how-a-group_by-saved-my-life">Observing Confounders solves Confounding! (How a <code>group_by</code> saved my life)</a></li>
+  <li><a href="#matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." id="toc-matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." class="nav-link" data-scroll-target="#matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate.">Matching: similar covariates and opposite treatment to estimate the ATE.</a>
+  <ul class="collapse">
+  <li><a href="#first-try-exact-matching" id="toc-first-try-exact-matching" class="nav-link" data-scroll-target="#first-try-exact-matching">First try: Exact Matching</a></li>
+  <li><a href="#e.g.-1" id="toc-e.g.-1" class="nav-link" data-scroll-target="#e.g.-1"><strong>E.g.</strong></a></li>
+  <li><a href="#try-again-nearest-neighbor-matching" id="toc-try-again-nearest-neighbor-matching" class="nav-link" data-scroll-target="#try-again-nearest-neighbor-matching">Try again: Nearest-neighbor Matching</a></li>
+  <li><a href="#how-to-measure-distances-between-observations" id="toc-how-to-measure-distances-between-observations" class="nav-link" data-scroll-target="#how-to-measure-distances-between-observations">How to measure distances between observations?</a></li>
+  <li><a href="#nearest-neighbor-matching" id="toc-nearest-neighbor-matching" class="nav-link" data-scroll-target="#nearest-neighbor-matching">Nearest-Neighbor Matching</a></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary">Summary</a></li>
+  </ul></li>
   </ul>
 <div class="quarto-other-links"><h2>Other Links</h2><ul><li><a href="slides.html"><i class="bi bi-file-slides-fill"></i>Slides</a></li></ul></div></nav>
     </div>
@@ -474,7 +481,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title d-none d-lg-block">Causal Effects in Observational Studies</h1>
-<p class="subtitle lead">Natural experiments and matching</p>
+<p class="subtitle lead">Matching</p>
 </div>
 
 
@@ -504,100 +511,1641 @@ window.Quarto = {
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li>TODO</li>
+<li>Why randomization might be unavailable</li>
+<li>Why confounders create the confounding problem</li>
+<li>Why grouping by all the confounders solves the confounding problem</li>
+<li>Why we can’t prove we observed all the confounders</li>
+<li>Predicted potential outcomes</li>
+<li>Exact Matching</li>
+<li>Distance between observations</li>
+<li>Nearest-neighbor Matching</li>
 </ul>
 </div>
 </div>
 </div>
+<section id="intro-so-this-time-you-cant-randomize-right" class="level2">
+<h2 class="anchored" data-anchor-id="intro-so-this-time-you-cant-randomize-right">Intro: So, this time you can’t randomize, right?</h2>
+<p>We saw last time that Randomized Experiments are the absolute simplest and most effective way to prove causal claims. Treatment ad control groups are guaranteed to be similar on average before the treatment is given, differences in outcomes between the groups must be the result of the treatment. Done. Publish your paper and get your Nobel prize.</p>
+<p>But they have two little problems:</p>
+<ol type="1">
+<li><strong>Unfeasibility</strong>. We might be practically unable to randomize treatment or randomization might be way too expensive. E.g. Imagine wanting to see if higher or lower taxation would be better by looking at the impact on employment. You’d have to… randomize citizens into two levels of taxation? Nobody would accept that. Even if they did, it would not reflect reality because now we have a weird society made of a mix of different types of citizens interacting with each other. Impossible. Absurd.<br>
+</li>
+<li><strong>Unethicality</strong>. It might be unethical to randomize treatment. E.g. imagine you are giving people in treatment a certain medicine, and people in control get no medicine at all. That would be terrible: we are knowingly harming people just to measure effectiveness of a certain treatment.</li>
+</ol>
+<p>Today we’ll explore how to squeeze the last drop of causal information from messy data where treatment assignments was not determined by researchers. Such non-experimental studies are called <em>observational studies</em>, emphasizing that all researchers do is observe treatment assignments rather than making them.</p>
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>def: Observational Study</strong></p>
+<p>A study based on data where observations were <strong>not randomly assigned</strong> to treatment and control by the researchers.</p>
+</div>
 <!--
-## What to do if we're not dictators
+## Natural experiments
 
-## Hail mary: natural experiments
+![](images/nba_foul.jpg){#fig-inflation fig-align="center" width="500px"}[^foulpic]
 
-## Giving up and facing confounders
+Do evaluators tend to favor members of the same race?  In the mid-2000s two economists interested in this question, Joseph Price and Justin Wolfers, obtained data on 12 years of referee decisions from professional National Basketball Association (NBA) games. 
+<!--including indicators for whether players and referees were Black or non-Black.-->
+<!-- They compared the rate at which referees gave fouls to players of the same racial category (Black or non-Black) to the rate at which fouls were given to players of the opposite category.
 
-## The last hope: controlling for confounders
+This study aims to investigate a causal claim: for a given player in a given game, would the player's foul rate have been different if a different referee had been assigned whose racial categorization did (or did not) match the player's racial categorization?
 
-if you observe confounder we can still identify the ATE
+If Price and Wolfers had reached an agreement with the NBA that allowed them to assign referees to games at random, they could have conducted a randomized experiment to answer this question using the ideas from the last set of notes. This did not happen; however, Price and Wolfers argue that the actual manner in which referees were assigned to games closely resemble what they would have done in their ideal hypothetical experiment:
 
-$$
-\mbox{CATE}(X) = E(Y|D=1,X)-E(Y|D=0,X)
-$$
+> Assignments of referees to crews are made to balance the experience of referees across games, with groups of three referees working together for only a couple of games before being regrouped. According to the NBA, assignments of refereeing crews to specific (regular season) games is "completely arbitrary" with no thought given to the characteristics of the competing teams. Each referee works 70 to 75 games each year, and no referee is allowed to officiate more than nine games for any team, or referee twice in a city within a fourteen-day period. Although these constraints mean that assignment of refereeing crews to  games is not literally random, the more relevant claim for our approach is that assignment decisions are unrelated to the racial characteristics of either team.[^pricewolfers]
 
-$$
-\mbox{ATE} = E_X(\mbox{CATE}(X))
-$$
+To back up their claim, Price and Wolfers conduct hypothesis tests for balance
+on a variety of covariates.  Here is an excerpt from one of their balance tables.
+Each row gives a p-value for a test of the null hypothesis that this covariate
+is independent of the number of non-Black referees.
+
+|Covariate | P-value from balance test |
+|--------|---------:|
+|Year | 0.00|
+|#Black starters (home team) | 0.75 |
+|#Black starters (away team) | 0.72 |
+|Attendance | 0.49 | 
+|Home team out of contention | 0.94|
+|Away team out of contention | 0.81|
+
+Although the table suggests that the number of non-Black referees did vary over time (notice the .00 p-value in the first row) the other p-values are fairly large, suggesting approximate balance.
+-->
+<!--![](images/balance_table1_price_wolfers.png){#fig-inflation width="600px"}
+![](images/balance_table2_price_wolfers.png){#fig-inflation fig-align=center width="600px"}-->
+<!--
+If indeed the process of assigning referees is independent of the race, team, and popularity of any particular team or player, as well as any other covariates that might be good predictors of foul rate, then each group provides a good approximation to the missing counterfactual outcome distribution for the other  group, and the study can be analyzed as though it were from a truly-randomized experiment to produce a good average treatment effect estimate.  
+
+At this point the problem has been reduced to one of generalization (what does the difference in foul rates in this sample say about the true difference in counterfactual foul rates for all NBA players and games?), and Price and Wolfers use a hypothesis test to address it. They find a significant discrimination effect: on average basketball players facing an officiating referee of the same racial category enjoyed a foul rate 4\% lower than when facing an officiating referee of the opposite category, and also scored 2.5\% more points.[^pricewolfers2]
+
+Studies like this are often known as natural experiments (or quasi-experiments).
+
+
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+
+**def: Natural experiment**
+
+A study in which researchers did not randomly assign treatment but claim that the treatment assignment happened independently enough of covariates to justify analyzing it just like a Random Experiment.
+
+</div>
+
+
+[^foulpic]: Image credit Keith Allison, obtained from Wikimedia Commons.
+
+[^pricewolfers]: From Price, J., & Wolfers, J. (2010). Racial discrimination  among NBA referees. \emph{The Quarterly Journal of Economics}, 125(4), 1859-1887.
+
+[^pricewolfers2]: Interestingly, after Price's and Wolfers' study led to a back-and-forth debate with NBA statisticians and received significant media attention, they repeated their study on mid-2010s data and found that the effect had disappeared.  Based on these results, they claimed that awareness of the potential for racial bias can  cause evaluators to eliminate it from their process. You can read about their follow-up study in Pope, D. G., Price, J., & Wolfers, J. (2018). Awareness reduces racial bias. 
+*Management Science*, 64(11), 4988-4995.
 
 -->
-<section id="causal-claims-without-randomization" class="level2">
-<h2 class="anchored" data-anchor-id="causal-claims-without-randomization">Causal claims without randomization</h2>
-<p>Randomized experiments are very useful for learning about causal claims; because comparison groups are guaranteed to be similar on average before the treatment is given, differences in outcomes between the groups must be the result of the treatment.</p>
-<p>However, we frequently need to evaluate causal claims without having access to data from a randomized experiment. <!--or an obvious natural experiment.--> Today we’ll explore how to take some of the ideas important in understanding and analyzing randomized experiments and use them to make progress with data where treatment assignments are not determined by researchers. Such non-experimental studies are called <em>observational studies</em>, emphasizing that all researchers do is observe treatment assignments rather than making them.</p>
 </section>
-<section id="natural-experiments" class="level2">
-<h2 class="anchored" data-anchor-id="natural-experiments">Natural experiments</h2>
-<p><img src="images/nba_foul.jpg" id="fig-inflation" class="img-fluid quarto-figure quarto-figure-center anchored" width="500"><a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
-<p>Do evaluators tend to favor members of the same race? In the mid-2000s two economists interested in this question, Joseph Price and Justin Wolfers, obtained data on 12 years of referee decisions from professional National Basketball Association (NBA) games. <!--including indicators for whether players and referees were Black or non-Black.--> They compared the rate at which referees gave fouls to players of the same racial category (Black or non-Black) to the rate at which fouls were given to players of the opposite category.</p>
-<p>This study aims to investigate a causal claim: for a given player in a given game, would the player’s foul rate have been different if a different referee had been assigned whose racial categorization did (or did not) match the player’s racial categorization?</p>
-<p>If Price and Wolfers had reached an agreement with the NBA that allowed them to assign referees to games at random, they could have conducted a randomized experiment to answer this question using the ideas from the last set of notes. This did not happen; however, Price and Wolfers argue that the actual manner in which referees were assigned to games closely resemble what they would have done in their ideal hypothetical experiment:</p>
-<blockquote class="blockquote">
-<p>Assignments of referees to crews are made to balance the experience of referees across games, with groups of three referees working together for only a couple of games before being regrouped. According to the NBA, assignments of refereeing crews to specific (regular season) games is “completely arbitrary” with no thought given to the characteristics of the competing teams. Each referee works 70 to 75 games each year, and no referee is allowed to officiate more than nine games for any team, or referee twice in a city within a fourteen-day period. Although these constraints mean that assignment of refereeing crews to games is not literally random, the more relevant claim for our approach is that assignment decisions are unrelated to the racial characteristics of either team.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
-</blockquote>
-<p>To back up their claim, Price and Wolfers conduct hypothesis tests for balance on a variety of covariates. Here is an excerpt from one of their balance tables. Each row gives a p-value for a test of the null hypothesis that this covariate is independent of the number of non-Black referees.</p>
+<section id="facing-our-enemy-the-confounder" class="level2">
+<h2 class="anchored" data-anchor-id="facing-our-enemy-the-confounder">Facing our enemy: the Confounder</h2>
+<p>We can’t solve the Confounding Problem with randomization, so let’s go back to it and see what else we can do.</p>
+<p>Remember our example of students enrolling with different professors? I will need to slightly change the setup of the problem because otherwise the math doesn’t add up, but the idea is exactly the same.</p>
+<p>Consider again a population of students who <em>could</em> enroll in professor Biegschott’s (treatment) or Nobbo-Dee’s (control) section when taking a college class. The outcome variable <span class="math inline">\(Y\)</span> is the student’s percentage score at the end of the semester. Assume we know the true potential outcomes for their class scores in the table below.</p>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 21%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Covariate</th>
-<th style="text-align: right;">P-value from balance test</th>
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: right;">Potential score with prof. B (<span class="math inline">\(Y_t\)</span>)</th>
+<th style="text-align: right;">Potential score with prof. N (<span class="math inline">\(Y_c\)</span>)</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>Year</td>
-<td style="text-align: right;">0.00</td>
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">85%</td>
 </tr>
 <tr class="even">
-<td>#Black starters (home team)</td>
-<td style="text-align: right;">0.75</td>
+<td style="text-align: center;">Madhu</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
 </tr>
 <tr class="odd">
-<td>#Black starters (away team)</td>
-<td style="text-align: right;">0.72</td>
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">90%</td>
 </tr>
 <tr class="even">
-<td>Attendance</td>
-<td style="text-align: right;">0.49</td>
+<td style="text-align: center;">Tuta</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">85%</td>
 </tr>
 <tr class="odd">
-<td>Home team out of contention</td>
-<td style="text-align: right;">0.94</td>
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">95%</td>
 </tr>
 <tr class="even">
-<td>Away team out of contention</td>
-<td style="text-align: right;">0.81</td>
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Lethabo</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">June</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ziye</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Forum</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
 </tr>
 </tbody>
 </table>
-<p>Although the table suggests that the number of non-Black referees did vary over time (notice the .00 p-value in the first row) the other p-values are fairly large, suggesting approximate balance.</p>
-<!--![](images/balance_table1_price_wolfers.png){#fig-inflation width="600px"}
-![](images/balance_table2_price_wolfers.png){#fig-inflation fig-align=center width="600px"}-->
-<p>If indeed the process of assigning referees is independent of the race, team, and popularity of any particular team or player, as well as any other covariates that might be good predictors of foul rate, then each group provides a good approximation to the missing counterfactual outcome distribution for the other group, and the study can be analyzed as though it were from a truly-randomized experiment to produce a good average treatment effect estimate.</p>
-<p>At this point the problem has been reduced to one of generalization (what does the difference in foul rates in this sample say about the true difference in counterfactual foul rates for all NBA players and games?), and Price and Wolfers use a hypothesis test to address it. They find a significant discrimination effect: on average basketball players facing an officiating referee of the same racial category enjoyed a foul rate 4% lower than when facing an officiating referee of the opposite category, and also scored 2.5% more points.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
-<p>Studies like this are often known as natural experiments (or quasi-experiments).</p>
+<p><span class="math display">\[
+\begin{aligned}
+\mbox{ATE}
+&amp;= \frac{1}{20}\Big(
+(85\%-90\%) + (85\%-95\%) +(90\%-90\%) + (90\%-95\%)+\\
+&amp;\quad +(85\%-95\%) + (90\%-90\%) +(85\%-95\%) + (90\%-90\%)+\\
+&amp;\quad +(50\%-65\%) + (60\%-60\%) +(60\%-60\%) + (50\%-65\%)+\\
+&amp;\quad +(60\%-65\%) + (50\%-60\%)+(65\%-85\%) + (70\%-85\%)+\\
+&amp;\quad +(70\%-80\%) + (65\%-80\%) +(65\%-80\%) + (70\%-85\%)
+\Big)\\
+&amp;= \frac{1}{20}\Big(
+-5\%-10\%+0\%-5\%-10\%+0\%-10\%+0\%\\
+&amp;\quad -15\%+0\%+0\%-15\%-5\%-10\%\\
+&amp;\quad -20\%-15\%-10\%-15\%-15\%-15\%
+\Big)\\
+&amp;= \frac{-175\%}{20}\\
+&amp;= \boxed{-8.75\%}.
+\end{aligned}
+\]</span></p>
+<p>But we instead could only have one of the two potential outcomes available (the actual outcome, <span class="math inline">\(Y\)</span>), depending on whether the student enrolls in treatment (Biegschott, <span class="math inline">\(D=1\)</span>) or control (Nobbo-Dee, <span class="math inline">\(D=0\)</span>):</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: right;">Actual score (<span class="math inline">\(Y\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">70%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Madhu</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Tuta</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Lethabo</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">June</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ziye</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Forum</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">90%</td>
+</tr>
+</tbody>
+</table>
+<p>and we tried calculating the average outcome for the treated minus the average outcome for the controls: <span class="math display">\[
+\begin{aligned}
+E(Y\mid D=1)-E(Y\mid D=0)&amp;= \frac{1}{10}(85\%+85\%+90\%+90\%+85\%\\
+&amp;\qquad +90\%+50\%+60\%+65\%+70\%)\\
+&amp;\quad -\frac{1}{10}(95\%+90\%+60\%+65\%+65\%\\
+&amp;\qquad +60\%+85\%+85\%+80\%+80\%)\\
+&amp;= 77\%-76.5\%\\
+&amp;= \boxed{+0.5\%}.
+\end{aligned}
+\]</span></p>
+<p>And we sadly noticed: <span class="math display">\[\mbox{ATE} = -8.75\% \neq +0.5\% = E(Y|D=1) - E(Y|D=0)\]</span></p>
+<p>Remember why this was? Because students with higher <span class="math inline">\(Y_t\)</span> ended up in treatment and lower <span class="math inline">\(Y_c\)</span> ended up in control! They selected themselves!</p>
+<section id="who-is-creating-the-confounding-problem" class="level3">
+<h3 class="anchored" data-anchor-id="who-is-creating-the-confounding-problem">Who is creating the Confounding Problem?</h3>
+<p>So far so bad. If this was all the information we had, we would be stuck.</p>
+<p>But let’s be more curious. Why did the students select themselves that way? Remember some of the scenarios we came up with?</p>
+<p>One was: “maybe <strong>early risers</strong>, who tend to be more diligent, aggressively optimizing, and <strong>high-scoring</strong> students, <strong>enrolled in treatment</strong>, with prof. Biegschott, who’s a very famous researcher, the very moment enrollment opened up”.</p>
+<p>I’ll rephrase. Covariate <span class="math inline">\(X\)</span> (waking pattern) influences enrollment (<span class="math inline">\(D\)</span>) but it also impacts the potential student scores (<span class="math inline">\(Y_c\)</span>, <span class="math inline">\(Y_t\)</span>). This is an example of a <em>Confounder</em>.</p>
 <div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
-<p><strong>def: Natural experiment</strong></p>
-<p>A study in which researchers did not randomly assign treatment but claim that the treatment assignment happened independently enough of covariates to justify analyzing it just like a Random Experiment.</p>
+<p><strong>def: Confounder</strong></p>
+<p>A covariate (<span class="math inline">\(X\)</span>) that is associated <strong>both</strong> with the potential outcomes of the subjects (<span class="math inline">\(Y_c\)</span>,<span class="math inline">\(Y_t\)</span>) and their treatment assignment (<span class="math inline">\(D\)</span>).</p>
+<p><em>Confounders</em> are the reason that the Confounding Problem exists, because they create a difference between the typical outcome of people in treatment and in control!</p>
+</div>
+<section id="e.g." class="level4">
+<h4 class="anchored" data-anchor-id="e.g.">E.g.</h4>
+<p>Wealth (<span class="math inline">\(X\)</span>) is a confounder for the impact of drinking wine (<span class="math inline">\(D\)</span>) on heart health (<span class="math inline">\(Y\)</span>). Richer people are both more likely to drink wine (<span class="math inline">\(D=1\)</span>) and to have better heart health (higher values of <span class="math inline">\(Y_c\)</span> and/or <span class="math inline">\(Y_t\)</span>)</p>
+<!--
+e.g. is willingness to work a certain jobs a confounder for the impact of sexism on the men/women wage gap?
+-->
+<!--Insert here a picture of a scientist with a magnifying lens, zooming into the rope connecting Y_t Y_c and seeing X = early riser as the connecting variable. -->
+<p>But confounders are also the solution to the problems they created! If … we can observe them.</p>
+<p>It shouldn’t be too difficult to find out if students are early risers …</p>
+<details>
+<summary>
+Should I determine if they’re early risers before or after they enroll? Does it matter?
+</summary>
+<div style="font-family: 'Courier New', Courier, monospace; background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>Before! Yes, it matters! Imagine I typically wake up late but I enrolled with a professor in an early class. Then, I will by definition shift my wake time to earlier!</p>
+<p>Treatment impacts that covariate so we need to make sure we are talking about its value <em>before the treatment</em>!</p>
+</div>
+</details>
+</section>
+</section>
+</section>
+<section id="observing-confounders-solves-confounding-how-a-group_by-saved-my-life" class="level2">
+<h2 class="anchored" data-anchor-id="observing-confounders-solves-confounding-how-a-group_by-saved-my-life">Observing Confounders solves Confounding! (How a <code>group_by</code> saved my life)</h2>
+<p>Assume we have a variable, <span class="math inline">\(X=\)</span> “wake pattern”, which we could collect using a questionnaire, and which takes three values: “early bird”, “normie”, and “night owl”. We would have the following population then, which I have sorted by values of <span class="math inline">\(X\)</span>:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: right;">Potential score with prof. B (<span class="math inline">\(Y_t\)</span>)</th>
+<th style="text-align: right;">Potential score with prof. N (<span class="math inline">\(Y_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">June</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Madhu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forum</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Lethabo</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">60%</td>
+<td style="text-align: right;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Tuta</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ziye</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">70%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">65%</td>
+<td style="text-align: right;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>Bingo! I see what’s happening! <strong>Most early birds have both high potential scores and ended up enrolling in treatment!</strong></p>
+<p>Notice another huge thing. Inside each group, e.g.&nbsp;check early birds, now the people who enrolled with prof. B have the same typical scores as the people who enrolled with prof. N. That’s amazing! Wihin an <span class="math inline">\(X\)</span>-group, the treatment <span class="math inline">\(D\)</span> is completely unrelated to the <span class="math inline">\(Y_t\)</span>, <span class="math inline">\(Y_c\)</span>!</p>
+<p>I’ll repeat it. That means that, among people with equal values of <span class="math inline">\(X\)</span>, the controls (<span class="math inline">\(D=0\)</span>) have the same potential outcomes as the treated (<span class="math inline">\(D=1\)</span>)!</p>
+<p>Inside each <span class="math inline">\(X\)</span>-group, you found a tiny Randomized Experiment! Confounding is solved.</p>
+<!--***insert here picture of people ordered by owl, early etc and within each same outcomes are distributed etc -->
+<p>How do we solve it in practice? Take the <span class="math inline">\(X=\)</span> ‘early bird’ group.</p>
+<!--
+| Name | X | D | Actual score ($Y$) | 
+|:---:|:---:|:--:|----:|
+Jorge | 'early bird' | 1 | 85% |
+Mindy | 'early bird' | 1 | 85% |
+Durga | 'early bird' | 1 | 90% |
+Muhammad | 'early bird' | 1 | 90% |
+Fan | 'early bird' | 1 | 85% |
+Celeste | 'early bird' | 1 | 90% |
+Dong | 'early bird' | 0 | 95% |
+Jean-Paul | 'early bird' | 0 | 90% |
+June | 'normie' | 1 | 50% |
+Dmitry | 'normie' | 1 | 60% |
+Madhu | 'normie' | 0 | 60% |
+Forum | 'normie' | 0 | 65% |
+Lethabo | 'normie' | 0 | 65% |
+Xiaoyu | 'normie' | 0 | 60% |
+Ratree | 'night owl' | 1 | 65% |
+Nyx | 'night owl' | 1 | 70% |
+Yozora | 'night owl' | 0 | 85% |
+Tuta | 'night owl' | 0 | 85% |
+Ziye | 'night owl' | 0 | 80% |
+Layla | 'night owl' | 0 | 80% |
+-->
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: right;">Potential score with prof. B (<span class="math inline">\(Y_t\)</span>)</th>
+<th style="text-align: right;">Potential score with prof. N (<span class="math inline">\(Y_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">85%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: right;">90%</td>
+<td style="text-align: right;">?</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">?</td>
+<td style="text-align: right;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: right;">?</td>
+<td style="text-align: right;">90%</td>
+</tr>
+</tbody>
+</table>
+<p>Because each <span class="math inline">\(X\)</span>-group is a randomized experiment, then I can just use the average of the treated (<span class="math inline">\(E(Y|D=1,X=\mbox{'early bird'})\)</span>) as a substitute for the counterfactual for the controls (I’ll call that <span class="math inline">\(Y^\ast_t\)</span>), and vice versa the average of the controls (<span class="math inline">\(E(Y|D=0,X=\mbox{'early bird'})\)</span>) as a substitute counterfactual for the treated (<span class="math inline">\(Y^\ast_c\)</span>), like here:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Substitute Potential score with prof. B (<span class="math inline">\(Y^\ast_t\)</span>)</th>
+<th style="text-align: center;">Substitute Potential score with prof. N (<span class="math inline">\(Y^\ast_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}E(Y|D=0,X=\mbox{'early bird'})\\=\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}E(Y|D=1,X=\mbox{'early bird'})\\=\frac{1}{6}(Y_{\mbox{Jorge}}+Y_{\mbox{Mindy}}+Y_{\mbox{Durga}}\\+Y_{\mbox{Muhammad}}+Y_{\mbox{Fan}}+Y_{\mbox{Celeste}})\\=87.5\%\end{array}\)</span></td>
+<td style="text-align: center;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{6}(Y_{\mbox{Jorge}}+Y_{\mbox{Mindy}}+Y_{\mbox{Durga}}\\+Y_{\mbox{Muhammad}}+Y_{\mbox{Fan}}+Y_{\mbox{Celeste}})\\=87.5\%\end{array}\)</span></td>
+<td style="text-align: center;">90%</td>
+</tr>
+</tbody>
+</table>
+<p>Does this work?</p>
+<details>
+<summary>
+Check the boring calculations
+</summary>
+<div style="background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>Let’s finish filling in the substitute potential outcomes</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Substitute Potential score with prof. B (<span class="math inline">\(Y^\ast_t\)</span>)</th>
+<th style="text-align: center;">Substitute Potential score with prof. N (<span class="math inline">\(Y^\ast_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Jorge</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Fan</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Celeste</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Dong}}+Y_{\mbox{Jean-Paul}})\\=92.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dong</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{6}(Y_{\mbox{Jorge}}+Y_{\mbox{Mindy}}+Y_{\mbox{Durga}}\\+Y_{\mbox{Muhammad}}+Y_{\mbox{Fan}}+Y_{\mbox{Celeste}})\\=87.5\%\end{array}\)</span></td>
+<td style="text-align: center;">95%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{6}(Y_{\mbox{Jorge}}+Y_{\mbox{Mindy}}+Y_{\mbox{Durga}}\\+Y_{\mbox{Muhammad}}+Y_{\mbox{Fan}}+Y_{\mbox{Celeste}})\\=87.5\%\end{array}\)</span></td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">June</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">50%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{4}(Y_{\mbox{Madhu}}+Y_{\mbox{Forum}}+Y_{\mbox{Lethabo}}+Y_{\mbox{Xiaoyu}})\\=62.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{4}(Y_{\mbox{Madhu}}+Y_{\mbox{Forum}}+Y_{\mbox{Lethabo}}+Y_{\mbox{Xiaoyu}})\\=62.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Madhu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{June}}+Y_{\mbox{Dmitry}})\\=55\%\end{array}\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Forum</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{June}}+Y_{\mbox{Dmitry}})\\=55\%\end{array}\)</span></td>
+<td style="text-align: center;">65%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Lethabo</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{June}}+Y_{\mbox{Dmitry}})\\=55\%\end{array}\)</span></td>
+<td style="text-align: center;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{June}}+Y_{\mbox{Dmitry}})\\=55\%\end{array}\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">65%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{4}(Y_{\mbox{Yozora}}+Y_{\mbox{Tuta}}+Y_{\mbox{Ziye}}+Y_{\mbox{Layla}})\\=82.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{4}(Y_{\mbox{Yozora}}+Y_{\mbox{Tuta}}+Y_{\mbox{Ziye}}+Y_{\mbox{Layla}})\\=82.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Tuta</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ziye</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">80%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>now compute the population expectation</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y^\ast_t-Y^\ast_c)
+&amp;= \frac{1}{20}\Big[
+(85\%-92.5\%) + (85\%-92.5\%) + (90\%-92.5\%) + (90\%-92.5\%) +\\
+&amp;\qquad (85\%-92.5\%) + (90\%-92.5\%)+ (87.5\%-95\%) + (87.5\%-90\%) +\\
+&amp;\qquad + (50\%-62.5\%) + (60\%-62.5\%) + (55\%-60\%) + (55\%-65\%) +\\
+&amp;\qquad + (55\%-65\%) + (55\%-60\%)+ (65\%-82.5\%) + (70\%-82.5\%) +\\
+&amp;\qquad + (67.5\%-85\%) + (67.5\%-85\%)+ (67.5\%-80\%) + (67.5\%-80\%)=
+\Big]\\[6pt]
+&amp;= \frac{1}{20}\Big[
+-7.5\%-7.5\%-2.5\%-2.5\% -7.5\%-2.5\%-7.5\%-2.5\%\\
+&amp;\qquad -12.5\%-2.5\%-5\%-10\% -10\%-5\%-17.5\%-12.5\%\\
+&amp;\qquad -17.5\%-17.5\%-12.5\%-12.5\%
+\Big]\\[6pt]
+&amp;= \frac{-175\%}{20}\\
+&amp;= \boxed{-8.75\% = \mbox{ATE}}.
+\end{aligned}
+\]</span></p>
+</div>
+</details>
+<p>Yes! <span class="math inline">\(E(Y^\ast_t-Y^\ast_c) =-8.75\% = \mbox{ATE}\)</span>. Let’s put it all together in formulas:</p>
+<div style="background-color: #6ed766; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>fact: Observing Confounders solves Confounding!</strong></p>
+<p>If <strong>all confounders X are observed</strong>, then we can calculate the <span class="math inline">\(\mbox{ATE}\)</span> this way:</p>
+<ol type="1">
+<li>Group the observations by values of <span class="math inline">\(X\)</span></li>
+<li>Find the substitute potential outcomes inside each <span class="math inline">\(X\)</span>-group</li>
+</ol>
+<p><span class="math display">\[
+\begin{aligned}
+D= 1 \; \Rightarrow Y^\ast_t = Y, \; Y^\ast_c = E(Y|D=0,X)\\
+D= 0 \; \Rightarrow Y^\ast_t = E(Y|D=1,X), \; Y^\ast_c=Y
+\end{aligned}
+\]</span></p>
+<ol start="3" type="1">
+<li>Finally just take the average <span class="math display">\[\mbox{ATE} =  E(Y^\ast_t-Y^\ast_c)\]</span></li>
+</ol>
+</div>
+<p>I think you need to stop scrolling and sit back for a minute. Do you realize what a massive assumption that is? Assuming that you have observed <strong>all</strong> of the variables <span class="math inline">\(X_1, X_2, \ldots\)</span> that confounded the impact of <span class="math inline">\(D\)</span> on <span class="math inline">\(Y\)</span> requires a (often very) strong leap of faith. It’s a claim that cannot be ultimately proved using data (though that can help). We call that a <em>non-empirical</em> claim.</p>
+<details>
+<summary>
+What if?
+</summary>
+<div style="font-family: 'Courier New', Courier, monospace; background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>What if the students enrolled based on many other factors, like <span class="math inline">\(X_2=\)</span> year, or <span class="math inline">\(X_3=\)</span> national origin. What if we forgot to think about these scenarios? That’d be bad, but at least we could observe those and include them later.</p>
+<p>What if another confounder was difficult or unethical to measure like <span class="math inline">\(X_4=\)</span> disability status, maybe the two professors teach in different rooms with different disability access.</p>
+<p>What if another confounder was difficult to even define and think about, like “enthusiasm”, or “personal disposition”?</p>
+<p>What a mess!</p>
+</div>
+</details>
+<p>The foundations of Science are based on metaphysical, <em>non-empirical</em> claims that cannot be proven starting from collecting data but instead need to be argued for and agreed on by society and the scientific community based on different ways to argue.</p>
+<p>This is why fields that rely heavily on observational studies, like Economics, have very deep ideological and methodological differences, and claims are often questioned or dismissed by opposing schools of though.</p>
+<div style="background-color: #6ed766; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>fact: Data doesn’t prove that you have observed all confounders</strong></p>
+<p>You cannot use <strong>data</strong> to prove that all the counfounders have been observed. You need to argue for that, and people need to agree with you.</p>
+</div>
+<!--
+### Observing Confounders solves Confounding.
+
+Assume we have a variable $X$ that takes three values: "early bird", "normie", and "night owl". We have the following population then, which I have sorted by values of $X$:
+
+| Name | X | D | Potential score with prof. B ($Y_t$) | Potential score with prof. N ($Y_c$) |
+|:---:|:---:|:--:|----:|----:|
+Jorge | 'early bird' | 1 | 85% | 90% |
+Mindy | 'early bird' | 1 | 85% | 95% |
+Durga | 'early bird' | 1 | 90% | 90% |
+Muhammad | 'early bird' | 1 | 90% | 95% |
+Fan | 'early bird' | 1 | 85% | 95% |
+Celeste | 'early bird' | 1 | 90% | 90% |
+Dong | 'early bird' | 0 | 85% | 95% |
+Jean-Paul | 'early bird' | 0 | 90% | 90% |
+June | 'normie' | 1 | 50% | 65% |
+Dmitry | 'normie' | 1 | 60% | 60% |
+Madhu | 'normie' | 0 | 60% | 60% |
+Forum | 'normie' | 0 | 50% | 65% |
+Lethabo | 'normie' | 0 | 60% | 65% |
+Xiaoyu | 'normie' | 0 | 50% | 60% |
+Ratree | 'night owl' | 1 | 65% | 80% |
+Nyx | 'night owl' | 1 | 70% | 85% |
+Yozora | 'night owl' | 0 | 65% | 85% |
+Tuta | 'night owl' | 0 | 70% | 85% |
+Ziye | 'night owl' | 0 | 70% | 80% |
+Layla | 'night owl' | 0 | 65% | 80% |
+
+Bingo! I see what's happening! Most early birds have both high potential scores and ended up enrolling in treatment!
+
+Notice another huge thing. Inside each group, e.g. check early birds, now the people who enrolled with prof. B have the same typical scores as the people who enrolled with prof. N. That's amazing! Wihin an $X$-group, the treatment $D$ is completely unrelated to the $Y_t$, $Y_c$!
+
+I'll repeat it. That means that, among people with equal values of $X$, the controls $D=0$ have the same potential outcomes as the treated ($D=1$)!
+
+Inside each $X$-group, you found a tiny Randomized Experiment! Confounding is solved.
+
+***insert here picture of people ordered by owl, early etc and within each same outcomes are distributed etc
+
+
+Let's work out our example above.
+
+| Name | X | D | Potential score with prof. B ($Y_t$) | Potential score with prof. N ($Y_c$) |
+|:---:|:---:|:--:|----:|----:|
+Jorge | 'early bird' | 1 | 85% | 90% |
+Mindy | 'early bird' | 1 | 85% | 95% |
+Durga | 'early bird' | 1 | 90% | 90% |
+Muhammad | 'early bird' | 1 | 90% | 95% |
+Fan | 'early bird' | 1 | 85% | 95% |
+Celeste | 'early bird' | 1 | 90% | 90% |
+Dong | 'early bird' | 0 | 85% | 95% |
+Jean-Paul | 'early bird' | 0 | 90% | 90% |
+
+$$
+\begin{aligned}
+\mbox{ATE}(X=\mbox{"early bird"})
+&= E(Y\mid D=1,X=\mbox{"early bird"})
+-E(Y\mid D=0,X=\mbox{"early bird"})=\\
+&= \frac{85\%+85\%+90\%+90\%+85\%+90\%}{6}
+-\frac{95\%+90\%}{2}=\\
+&= 87.5\%-92.5\%=\\
+&= \boxed{-5\%}
+\end{aligned}
+$$
+
+| Name | X | D | Potential score with prof. B ($Y_t$) | Potential score with prof. N ($Y_c$) |
+|:---:|:---:|:--:|----:|----:|
+June | 'normie' | 1 | 50% | 65% |
+Dmitry | 'normie' | 1 | 60% | 60% |
+Madhu | 'normie' | 0 | 60% | 60% |
+Forum | 'normie' | 0 | 50% | 65% |
+Lethabo | 'normie' | 0 | 60% | 65% |
+Xiaoyu | 'normie' | 0 | 50% | 60% |
+
+$$
+\begin{aligned}
+\mbox{ATE}(X=\mbox{"normie"})
+&= E(Y\mid D=1,X=\mbox{"normie"})
+-E(Y\mid D=0,X=\mbox{"normie"})=\\
+&= \frac{50\%+60\%}{2}
+-\frac{60\%+65\%+65\%+60\%}{4}=\\
+&= 55\%-62.5\%=\\
+&= \boxed{-7.5\%}
+\end{aligned}
+$$
+
+| Name | X | D | Potential score with prof. B ($Y_t$) | Potential score with prof. N ($Y_c$) |
+|:---:|:---:|:--:|----:|----:|
+Ratree | 'night owl' | 1 | 65% | 80% |
+Nyx | 'night owl' | 1 | 70% | 85% |
+Yozora | 'night owl' | 0 | 65% | 85% |
+Tuta | 'night owl' | 0 | 70% | 85% |
+Ziye | 'night owl' | 0 | 70% | 80% |
+Layla | 'night owl' | 0 | 65% | 80% |
+
+$$
+\begin{aligned}
+\mbox{ATE}(X=\mbox{"night owl"})
+&= E(Y\mid D=1,X=\mbox{"night owl"})
+-E(Y\mid D=0,X=\mbox{"night owl"})=\\
+&= \frac{65\%+70\%}{2}
+-\frac{85\%+85\%+80\%+80\%}{4}=\\
+&= 67.5\%-82.5\%=\\
+&= \boxed{-15\%}
+\end{aligned}
+$$
+
+Now we need to put these pieces all together, mixing them up in the recipe proportionally to the probability of observing $X=\mbox{"early bird"}, \ldots$:
+
+$$
+\begin{aligned}
+\mbox{ATE} &= P(X=\mbox{"early bird"}) \cdot \mbox{ATE}(X=\mbox{"early bird"})+\\
+&+ P(X=\mbox{"normie"}) \cdot \mbox{ATE}(X=\mbox{"normie"})+\\
+&+P(X=\mbox{"night owl"}) \cdot \mbox{ATE}(X=\mbox{"night owl"})=\\
+ &= \frac{8}{20} \cdot (-5\%)+ \frac{6}{20}\cdot (-7.5\%)+  \frac{6}{20}\cdot (-15\%) = -8.75\%
+\end{aligned}
+$$
+
+It works! When we are able to observe all of the confounders in a study, then the confounding problem is , in principle, solved!
+
+<div style="background-color: #6ed766; color: #040109; padding: 12px; border-radius: 6px;">
+
+**fact: Observing Confounders solves Confounding!**
+
+If **all confounders X are observed**, then we can calculate the $\mbox{ATE}$ this way:
+
+$$\mbox{ATE} = \sum_x P(X=x) \cdot \left( E(Y|D=1,X=x) - E(Y|D=0,X=x) \right)$$
+
+where $x$ runs over all possible values of the confounders $X$.
+
+</div>  
+
+I think you need to stop scrolling and sit back for a minute. Do you realize what a massive assumption that is? Assuming that you have observed **all** of the variables $X_1, X_2, \ldots$ that confounded the impact of $D$ on $Y$ requires a (often very) strong leap of faith. It's a claim that cannot be ultimately proved using data (though that can help). We call that a *non-empirical* claim. 
+
+<details> <summary> What if? </summary>
+<div style="font-family: 'Courier New', Courier, monospace; background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+
+What if the students enrolled based on many other factors, like $X_2=$ year, or $X_3=$ national origin. What if we forgot to think about these scenarios? That'd be bad, but at least we could observe those and include them later.
+
+What if another confounder was difficult or unethical to measure like $X_4=$ disability status, maybe the two professors teach in different rooms with different disability access.
+
+What if another confounder was difficult to even define and think about, like "enthusiasm", or "personal disposition"?
+
+What a mess!
+
+</div>
+</details>
+
+The foundations of Science are based on metaphysical, *non-empirical* claims that cannot be proven starting from collecting data but instead need to be argued for and agreed on by society and the scientific community based on different ways to argue.
+
+<div style="background-color: #6ed766; color: #040109; padding: 12px; border-radius: 6px;">
+
+**fact: Data doesn't prove that you have observed all confounders**
+
+You cannot use **data** to prove that all the counfounders have been observed.
+
+</div>  
+-->
+</section>
+<section id="matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate." class="level2">
+<h2 class="anchored" data-anchor-id="matching-similar-covariates-and-opposite-treatment-to-estimate-the-ate.">Matching: similar covariates and opposite treatment to estimate the ATE.</h2>
+<p>Now, remember that populations are great, but completely inaccessible, so we need to learn how to use confounders to estimate the ATE from a sample.</p>
+<p>The process of matching can be tedious and look boring and difficult mathematically but it’s unbelievably simple.</p>
+<p>Imagine you have a twin. Same genetics, same age, same socio-economic status, same everything. But one day your twin gets accepted to Stanford (control), while you go to Berkeley (treatment). It seems pretty reasonable that I could use the outcome of your twin as a best-prediction of what your potential outcome in control would have been in a counterfactual world (and vice versa).</p>
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>def: Matching</strong></p>
+<p>For each observation, predict the missing, unobserved potential outcome by using actual outcomes from the most similar unit(s) in the opposite treatment group.</p>
+<p>We use <span class="math inline">\(\hat{Y}_{i,t}, \hat{Y}_{i,c}\)</span> to indicate the predicted potential outcomes for observation <span class="math inline">\(i\)</span>.</p>
+</div>
+<section id="first-try-exact-matching" class="level3">
+<h3 class="anchored" data-anchor-id="first-try-exact-matching">First try: Exact Matching</h3>
+<p>This is gonna take a nanosecond. It’s essentially identical to what we had before. Suppose that a <strong>sample</strong> from the previous population looks like this:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Actual score (<span class="math inline">\(Y\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">65%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">70%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>For each observation <span class="math inline">\(i\)</span>, if it’s a control (<span class="math inline">\(D=0\)</span>), predict the missing potential outcome, <span class="math inline">\(\hat{Y}_{i,t}\)</span>, by finding all the other observations with the same values of the covariates <span class="math inline">\(X\)</span> but opposite value of the treatment (<span class="math inline">\(D=1\)</span>) and taking a simple average. Vice versa for the treated.</p>
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>def: Exact Matching</strong></p>
+<p>Assume <strong>all confounders X are observed</strong>.</p>
+<p>For each observation <span class="math inline">\(i\)</span> in the sample:</p>
+<ol type="1">
+<li><p>If <span class="math inline">\(i\)</span> is a <strong>control</strong> (<span class="math inline">\(D_i=0\)</span>), find all the observations in <strong>treatment</strong> with the <strong>same</strong> value of the covariate <span class="math inline">\(X_i\)</span> (<strong>matching</strong>).</p></li>
+<li><p>Take the average of these values. That’s your predicted treatment potential outcome!</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{Y}_{i,t} &amp;= \bar{Y}_{D=1,X=X_i}, \\
+\hat{Y}_{i,c} &amp;= Y_i
+\end{aligned}
+\]</span></p></li>
+<li><p>If <span class="math inline">\(i\)</span> is <strong>treated</strong> (<span class="math inline">\(D_i=1\)</span>), find all the observations in <strong>control</strong> with the <strong>same</strong> value of the covariate <span class="math inline">\(X_i\)</span> (<strong>matching</strong>).</p></li>
+<li><p>Take the average of these values. That’s your predicted control potential outcome!</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{Y}_{i,t} &amp;= Y_i, \\
+\hat{Y}_{i,c} &amp;= \bar{Y}_{D=0,X=X_i}
+\end{aligned}
+\]</span></p></li>
+<li><p>Finally, estimate the <span class="math inline">\(\mbox{ATE}\)</span> by taking the sample average:</p>
+<p><span class="math display">\[
+\widehat{\mbox{ATE}} = \frac{1}{n} \sum_{i=1}^n \left( \hat{Y}_{i,t} - \hat{Y}_{i,c} \right)
+\]</span></p></li>
+</ol>
 </div>
 </section>
-<section id="similar-units-with-different-treatments" class="level2">
-<h2 class="anchored" data-anchor-id="similar-units-with-different-treatments">Similar units with different treatments</h2>
-<p>While in natural experiments we can learn about causal effects from purely observational data, only rarely are treatments we care about known to be quasi-randomly assigned as in the NBA refereeing example. More generally, we may have only amorphous knowledge of how treatment assignment occurs, or we may have compelling reasons to believe that treated and control individuals differ systematically. In this setting we need a new strategy for causal effect estimation.</p>
-<section id="siblings" class="level3">
-<h3 class="anchored" data-anchor-id="siblings">Siblings</h3>
-<p>Let’s return to our example of evaluating the impact of graduating from Cal on obtaining a good job. Imagine that Cal student Evelyn Fix had a sister, Eleanor Fix. If Evelyn graduated from Cal and Eleanor did not, then we could observe this data frame.</p>
-<div class="cell">
-<div class="cell-output-display">
-<table class="table table-hover table-striped caption-top table-sm small">
+<section id="e.g.-1" class="level3">
+<h3 class="anchored" data-anchor-id="e.g.-1"><strong>E.g.</strong></h3>
+<p>For example what would we predict for the missing potential outcome for <span class="math inline">\(i=3\)</span>, “Muhammad”?</p>
+<ul>
+<li><p>First of all, “Muhammad” is a treated (<span class="math inline">\(D_3=1\)</span>) and they have <span class="math inline">\(X_3=\)</span>’early bird’.</p></li>
+<li><p>So we have <span class="math inline">\(\hat{Y}_{3,t} = Y_3 = 90\%\)</span>, and we are missing the control potential outcome <span class="math inline">\(\hat{Y}_{3,c}\)</span>.</p></li>
+<li><p>Let’s find all the other students who have <span class="math inline">\(X_j=\)</span>’early bird’, and are controls (<span class="math inline">\(D_j=0\)</span>). That’s just <span class="math inline">\(j=4\)</span>, “Jean-Paul”!</p></li>
+<li><p>So, <span class="math inline">\(\hat{Y}_{3,c} = \bar{Y}_{D=0,X=X_3} = \frac1{1}\sum_{j=4} Y_4 = Y_4 = 90\%\)</span></p></li>
+<li><p>To sum it up, we predict the potential outcomes for Muhammad as <span class="math inline">\(\hat{Y}_{3,t} = 90\%, \; \hat{Y}_{3,c} = 90\%\)</span></p></li>
+</ul>
+<details>
+<summary>
+Want to try and work out the example?
+</summary>
+<div style="background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>Let’s fill in all the predicted potential outcomes!</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Predicted Potential score with prof. B (<span class="math inline">\(\hat{Y}_t\)</span>)</th>
+<th style="text-align: center;">Predicted Potential score with prof. N (<span class="math inline">\(\hat{Y}_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Jean-Paul}}\\=90\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Durga</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Jean-Paul}}\\=90\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Jean-Paul}}\\=90\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Jean-Paul</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{3}(Y_{\mbox{Mindy}}+Y_{\mbox{Durga}}+Y_{\mbox{Muhammad}})\\=88.33\%\end{array}\)</span></td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Dmitry</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">60%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Xiaoyu}}\\=60\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Dmitry}}\\=60\%\end{array}\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Ratree</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">65%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Yozora}}+Y_{\mbox{Layla}})\\=82.5\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Yozora}}+Y_{\mbox{Layla}})\\=82.5\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}\frac{1}{2}(Y_{\mbox{Ratree}}+Y_{\mbox{Nyx}})\\=67.5\%\end{array}\)</span></td>
+<td style="text-align: center;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>Then compute the final estimate</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\mbox{ATE}}
+&amp;= \frac{1}{10}\sum_i\left(\hat{Y}_{i,t}-\hat{Y}_{i,c}\right)=\\
+&amp;= \frac{1}{10}\big[
+(85-90)+(90-90)+(90-90)+(88.33-90)+\\
+&amp;\qquad +(60-60)+(60-60)+(65-82.5)+(70-82.5)+\\
+&amp;\qquad +(67.5-85)+(67.5-80)
+\big]\\
+&amp;= \frac{1}{10}\big[
+-5+0+0-1.67+0+0-17.5-12.5-17.5-12.5
+\big]\\
+&amp;= \frac{-66.67}{10}\\
+&amp;\approx -6.67 \%
+\end{aligned}
+\]</span></p>
+<p>Notice that if we had used the old method we used in Randomized Experiments we would have gotten</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\mbox{ATE}}_{\mbox{naive}}
+&amp;= \bar{Y}_{D=1}-\bar{Y}_{D=0}\\
+&amp;= \frac{1}{6}(85+90+90+60+65+70)
+- \frac{1}{4}(90+60+85+80)\\
+&amp;= 76.67\%-78.75\%\\
+&amp;= -2.08 \%
+\end{aligned}
+\]</span></p>
+<p>which is a much much worse estimate of the <span class="math inline">\(\mbox{ATE}\)</span>.</p>
+</div>
+</details>
+<p>So, <span class="math inline">\(\widehat{\mbox{ATE}} \approx -6.67 \%\)</span>. This is not too bad! We remember that the true population value was <span class="math inline">\(\mbox{ATE}=-8.75 \%\)</span>.</p>
+<p>But… what happens if we don’t find any matches for our observation <span class="math inline">\(i\)</span> in the sample?</p>
+</section>
+<section id="try-again-nearest-neighbor-matching" class="level3">
+<h3 class="anchored" data-anchor-id="try-again-nearest-neighbor-matching">Try again: Nearest-neighbor Matching</h3>
+<p>Consider this sample</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Actual score (<span class="math inline">\(Y\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">70%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>Whoops. Some of the observations cannot find any exact matches!</p>
+<details>
+<summary>
+Which ones?
+</summary>
+<div style="background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>Mindy (<span class="math inline">\(i=1\)</span>), Muhammad (<span class="math inline">\(i=2\)</span>), Xiaoyu (<span class="math inline">\(i=3\)</span>) have no exact matches with the same value of <span class="math inline">\(X_i\)</span> and opposite of <span class="math inline">\(D_i\)</span>.</p>
+</div>
+</details>
+<p>Well, at this point things get very open ended and we need to come up with some ideas to find maybe the next best match, if we don’t have exact ones.</p>
+<p>There are many many ways of doing this, enough to fill a book. Here I am only gonna suggest one: nearest-neighbor matching.</p>
+<p>To do that, we need to take a quick break and talk about distances…</p>
+</section>
+<section id="how-to-measure-distances-between-observations" class="level3">
+<h3 class="anchored" data-anchor-id="how-to-measure-distances-between-observations">How to measure distances between observations?</h3>
+<p>The problem we are facing is that, for, e.g., an observation in treatment, we want to find the closest, most similar observation in control.</p>
+<p>Most similar how? Well, most similar meaning that it has the closest value of the covariates. Don’t forget that it would be a huge mistake to ask that the values of <span class="math inline">\(Y\)</span>, or of <span class="math inline">\(D\)</span>, or of a variable measured after treatment, be also similar.</p>
+<p>Okay, but is that helpful? Let’s see a concrete example</p>
+<p>Imagine we have a study where we measure covariates <span class="math inline">\(X_1 = \mbox{age}, X_2 = \mbox{height}, X_3 = \mbox{income}\)</span>.</p>
+<p>Pick observation <span class="math inline">\(i\)</span> with covariates <span class="math inline">\(\left( X_{i1}=34\mbox{ years}, X_{i2}=179\mbox{ cm}, X_{i3}= \mbox{ \$} 110000 \right)\)</span>, and observation <span class="math inline">\(j\)</span> with covariates <span class="math inline">\(\left( X_{j1}=28\mbox{ years}, X_{j2}=186\mbox{ cm}, X_{j3}= \mbox{ \$} 85000 \right)\)</span>.</p>
+<p>How would you measure the similarity or maybe the distance between <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>?</p>
+<p>Should the difference in <span class="math inline">\(X_1\)</span>, <span class="math inline">\(X_{i1} - X_{j1} = 6\mbox{ years}\)</span> count for more or less than the one in <span class="math inline">\(X_2\)</span>, <span class="math inline">\(X_{i2} - X_{j2} = -7\mbox{ cm}\)</span>? What about <span class="math inline">\(X_{i3} - X_{j3} = 25000\mbox{ \$}\)</span></p>
+<p>Do years count more or less than centimeters? What does it even mean?</p>
+<p>Clearly this question doesn’t make a lot of sense in absolute terms. We must make some choices, and the bad news is that there are countless ways of making valid choices. Maybe enough to fill a quarter of a book.</p>
+<p>We don’t have the time to go over those and instead I’m going to just propose the most intuitive one: <em>Scaled Euclidean Distance</em>.</p>
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>def: Scaled Euclidean Distance</strong></p>
+<p><em>Step 1</em></p>
+<p>We don’t like that the covariates have units, so we <strong>standardize</strong> them by dividing by the sample standard deviation (which has the same units). The total number of covariates is <span class="math inline">\(q\)</span>. Take one covariate <span class="math inline">\(X_k\)</span> and compute its <strong>pooled standard deviation</strong>:</p>
+<p><span class="math display">\[
+s(X_k) \equiv \sqrt{s_{X_k,D=1}^2 + s_{X_k,D=0}^2}
+\]</span></p>
+<p><em>Step 2</em></p>
+<p><strong>Rescale</strong> the covariate by dividing it by <span class="math inline">\(s(X_k)\)</span>:</p>
+<p><span class="math display">\[
+Z_{ik} = \frac{X_{ik}}{s(X_k)}
+\]</span></p>
+<p><em>Step 3</em></p>
+<p>Finally define the <strong>distance</strong> between the two observations <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>: <span class="math display">\[
+d_{ij} = \sqrt{\sum^q_{k=1}(Z_{ik} - Z_{jk})^2}
+\]</span></p>
+</div>
+<p>This might seem awful but it’s literally just the usual notion of distance we use between points on a line (if there’s only one covariate, <span class="math inline">\(q=1\)</span>), plane (if there are two covariates, <span class="math inline">\(q=2\)</span>), or in 3-D space (if there are three covariates, <span class="math inline">\(q=3\)</span>) .</p>
+<section id="e.g.-2" class="level4">
+<h4 class="anchored" data-anchor-id="e.g.-2">E.g.</h4>
+<p>Continuing the example above, assume that we calculated <span class="math inline">\(s(X_1) = 3.76 \mbox{ years}\)</span>, <span class="math inline">\(s(X_2) = 16.77 \mbox{ cm}\)</span>, and <span class="math inline">\(s(X_3) =  \mbox{ \$} 37822\)</span>.</p>
+<p>So, for <span class="math inline">\(i\)</span>, <span class="math inline">\(\left( Z_{i1}=\frac{34\mbox{ years}}{3.76 \mbox{ years}}= 9.04, Z_{i2}=\frac{179\mbox{ cm}}{16.77 \mbox{ cm}} =10.67 , Z_{i3}= \frac{\mbox{ \$} 110000}{\mbox{ \$} 37822} =2.91 \right)\)</span>, and for <span class="math inline">\(j\)</span>, <span class="math inline">\(\left( Z_{j1}=\frac{28\mbox{ years}}{3.76 \mbox{ years}}=7.45, Z_{j2}=\frac{186\mbox{ cm}}{16.77 \mbox{ cm}}=11.09, Z_{j3}= \frac{\mbox{ \$} 85000}{\mbox{ \$} 37822}=2.25 \right)\)</span>.</p>
+<p>Finally,</p>
+<p><span class="math display">\[
+\begin{aligned}
+d_{ij} &amp;= \sqrt{ ( 9.04-7.45)^2 +(10.67-11.09)^2 + (2.91-2.25)^2   } =\\
+&amp;=\sqrt{ (1.59)^2 +(-0.42)^2 + (0.66)^2   }=\sqrt{ 3.14  } = 1.77
+\end{aligned}
+\]</span></p>
+<p>Is that far? Is that close? Not sure. You’ll have to actually conduct the matching over the whole sample to know.</p>
+</section>
+</section>
+<section id="nearest-neighbor-matching" class="level3">
+<h3 class="anchored" data-anchor-id="nearest-neighbor-matching">Nearest-Neighbor Matching</h3>
+<p>Now we’re all set to define our closest match and use it as our best approximation of the missing potential outcome!</p>
+<div style="background-color: #e7fffb; color: #040109; padding: 12px; border-radius: 6px;">
+<p><strong>def: Nearest-Neighbor Matching</strong></p>
+<p>Assume <strong>all confounders X are observed</strong>.</p>
+<p>For each observation <span class="math inline">\(i\)</span> in the sample:</p>
+<ol type="1">
+<li><p>If <span class="math inline">\(i\)</span> is a <strong>control</strong> (<span class="math inline">\(D_i=0\)</span>), find the observation <span class="math inline">\(j(i)\)</span> in <strong>treatment</strong> with the closest distance from <span class="math inline">\(i\)</span></p></li>
+<li><p>That’s your predicted treatment potential outcome!</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{Y}_{i,t} &amp;= Y_{j(i)}, \\
+\hat{Y}_{i,c} &amp;= Y_i
+\end{aligned}
+\]</span></p></li>
+<li><p>If <span class="math inline">\(i\)</span> is a <strong>treated</strong> (<span class="math inline">\(D_i=1\)</span>), find the observation <span class="math inline">\(j(i)\)</span> in <strong>control</strong> with the closest distance from <span class="math inline">\(i\)</span></p></li>
+<li><p>That’s your predicted control potential outcome!</p>
+<p><span class="math display">\[
+\begin{aligned}
+\hat{Y}_{i,t} &amp;= Y_i, \\
+\hat{Y}_{i,c} &amp;= Y_{j(i)}
+\end{aligned}
+\]</span></p></li>
+<li><p>Finally, estimate the <span class="math inline">\(\mbox{ATE}\)</span> by taking the sample average, like before:</p>
+<p><span class="math display">\[
+\widehat{\mbox{ATE}} = \frac{1}{n} \sum_{i=1}^n \left( \hat{Y}_{i,t} - \hat{Y}_{i,c} \right)
+\]</span></p></li>
+</ol>
+</div>
+<p>It’s funny how, in a way, nearest-neighbor matcxhing is easier than exact matching because it only looks at one single match for each observation.</p>
+<details>
+<summary>
+Want to try and work out the example?
+</summary>
+<div style="background-color: #fffde7; color: #333333; padding: 12px; border-radius: 6px;">
+<p>Let’s fill in all the predicted potential outcomes! Unfortunately because <span class="math inline">\(X\)</span> is categorical, there is no best way of going about it and I will just do my best and pick randomly when there are ties.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 20%">
+<col style="width: 16%">
+<col style="width: 20%">
+<col style="width: 20%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: center;">Name</th>
+<th style="text-align: center;">Wake pattern (X)</th>
+<th style="text-align: center;">D</th>
+<th style="text-align: center;">Predicted Potential score with prof. B (<span class="math inline">\(\hat{Y}_t\)</span>)</th>
+<th style="text-align: center;">Predicted Potential score with prof. N (<span class="math inline">\(\hat{Y}_c\)</span>)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">Mindy</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">85%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Xiaoyu}}\\=60\%\end{array}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Muhammad</td>
+<td style="text-align: center;">‘early bird’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">90%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Xiaoyu}}\\=60\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Xiaoyu</td>
+<td style="text-align: center;">‘normie’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Nyx}}\\=70\%\end{array}\)</span></td>
+<td style="text-align: center;">60%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Nyx</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">70%</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Yozora}}\\=85\%\end{array}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">Yozora</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Nyx}}\\=70\%\end{array}\)</span></td>
+<td style="text-align: center;">85%</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">Layla</td>
+<td style="text-align: center;">‘night owl’</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><span class="math inline">\(\begin{array}{c}Y_{\mbox{Nyx}}\\=70\%\end{array}\)</span></td>
+<td style="text-align: center;">80%</td>
+</tr>
+</tbody>
+</table>
+<p>Then compute the final estimate</p>
+<p><span class="math display">\[
+\begin{aligned}
+\widehat{\mbox{ATE}}
+&amp;= \frac{1}{6}\sum_i\left(\hat{Y}_{i,t}-\hat{Y}_{i,c}\right)\\
+&amp;= \frac{1}{6}\big[
+(85-60)+(90-60)+(70-60)\\
+&amp;\qquad +(70-85)+(70-85)+(70-80)
+\big]\\
+&amp;= \frac{1}{6}\big[
+25+30+10-15-15-10
+\big]\\
+&amp;= \frac{25}{6}\\
+&amp;\approx 4.17\%.
+\end{aligned}
+\]</span></p>
+</div>
+</details>
+<p>The estimate we just got is terrible, but that’s because we have a tiny sample with a very undefined matching strategy. If your data is bad you won’t get good results, no matter the fancy technique. Garbage in, garbage out.</p>
+<p>That’s why we’ll need to demo this technique with much nicer datasets. See you in the tutorial.</p>
+<!--
+## Similar units with different treatments
+
+While in natural experiments we can learn about causal effects from purely observational data, only rarely are treatments we care about known to be quasi-randomly assigned as in the NBA refereeing example. More generally, we may have only amorphous knowledge of how treatment assignment occurs, or we may have compelling reasons to believe that treated and control individuals differ systematically. In this setting we need a new strategy for causal effect estimation.
+
+### Siblings
+
+Let's return to our example of evaluating the impact of graduating from Cal on obtaining a good job. Imagine that Cal student Evelyn Fix had a sister, Eleanor Fix. If Evelyn graduated from Cal and Eleanor did not, then we could observe this data frame.
+
+
+::: {.cell}
+
+:::
+
+
+::: {.content-hidden unless-format="html"}
+
+::: {.cell}
+::: {.cell-output-display}
+`````{=html}
+
+<table class="table table-hover table-striped caption-top" data-quarto-postprocess="true" style="margin-left: auto; margin-right: auto;">
 <thead>
 <tr class="header">
 <th style="text-align: left;" data-quarto-table-cell-role="th">Student</th>
@@ -627,10 +2175,39 @@ $$
 </tr>
 </tbody>
 </table>
-</div>
-</div>
-<p>To understand the causal effect of college for Evelyn, we need to know the counterfactual value of the ‘Good Job’ variable in the setting where she didn’t attend college. Could we use Eleanor to stand in for Evelyn’s counterfactual?</p>
-<p>Well, it depends on how similar they are to one another in ways that matter to the mechanism of cause and effect. As we see in the table above, they’re a perfect match on several variables that probably matter: GPA, the number of years of work experience, and the strength of letters of recommendation.</p>
+
+
+`````
+:::
+:::
+
+:::
+
+::: {.content-hidden unless-format="pdf"}
+
+::: {.cell}
+::: {.cell-output-display}
+
+\begin{tabular}{l|r|r|l|l|l}
+\hline
+Student & GPA & Years exp & Rec & Cal Grad & Good Job\\
+\hline
+Evelyn Fix & 3.9 & 3 & strong & yes & yes\\
+\hline
+Eleanor Fix & 3.9 & 3 & strong & no & no\\
+\hline
+\end{tabular}
+
+
+:::
+:::
+
+:::
+
+To understand the causal effect of college for Evelyn, we need to know the counterfactual value of the 'Good Job' variable in the setting where she didn't attend college. Could we use Eleanor to stand in for Evelyn's counterfactual?
+
+Well, it depends on how similar they are to one another in ways that matter to the mechanism of cause and effect. As we see in the table above, they're a perfect match on several variables that probably matter: GPA, the number of years of work experience, and the strength of letters of recommendation.  
+-->
 <!--Now imagine we had several Cal students, and each one had a sibling with generally
 similar attributes.-->
 <!--```{r}
@@ -691,23 +2268,43 @@ for(cov_name in c('GPA','Years exp', 'strong_Rec')){
 }
 pvalue_summary
 ```-->
-<p>This idea has led to clever and impactful studies to evaluate whether smoking causes cancer. Imagine you are a doctor with a patient who smokes and has been recently diagnosed with cancer. When you tell them, “I’m afraid your smoking habit has caused your cancer”, they protest: “Not at all! I’m quite sure I have a gene that causes me to want to smoke and also causes me to get cancer. If I had stopped smoking, it wouldn’t have changed a thing!”.</p>
-<p>That is a difficult explanation to refute. What would the counterfactual look like? You’d need either to run an RCT (which would be unethical) or find someone with the exact same genetic makeup who happened to not be a smoker. But surely this close of a match doesn’t exist…</p>
-<p>Unless your patient is one of an identical pair of twins. While this scenario is rare, there are plenty of pairs of identical twins that can be used to evaluate precisely this kind of scenario. At the end of the 20th century, researchers in Finland compiled a large data base of identical twins where one of them smoked and the other did not. In pair after pair, they found it much more likely that the twin who smoked was more likely to develop cancer. This technique, using identical twins to get perfect matches on genetics, has been a rich source of breakthroughs in understanding genetic determinants of disease<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a>.</p>
-</section>
-<section id="matching" class="level3">
-<h3 class="anchored" data-anchor-id="matching">Matching</h3>
-<p>In most data sets, you are not guaranteed to have a sibling for each subject. However, we can still use the idea of the Evelyn-Eleanor study by looking directly at the covariates for each treated subject and searching for a control subject with similar values. This general approach is called <em>matching</em><a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a>.</p>
-<p>There are many methods for determining which two units in a data set are the closest matches for one another. One simple idea is to compute the <strong><em>Euclidean distance</em></strong> between the covariates of any two units. Here is the formula for Euclidean distance <span class="math inline">\(d_{ij}\)</span> between two subjects <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span> each with <span class="math inline">\(k\)</span> measaured covariates. We let <span class="math inline">\((x_{1i}, \ldots, x_{ki}\)</span> represent subject <span class="math inline">\(i\)</span>’s covariates, and <span class="math inline">\((x_{1j}, \ldots, x_{kj}\)</span> represent subject <span class="math inline">\(j\)</span>’s covariates.</p>
-<p><span class="math display">\[
+<!--
+This idea has led to clever and impactful studies to evaluate whether smoking  causes cancer. Imagine you are a doctor with a patient who smokes and has been  recently diagnosed with cancer. When you tell them, "I'm afraid your smoking habit has caused your cancer", they protest: "Not at all! I'm quite sure I have a gene that causes me to want to smoke and also causes me to get cancer. If I had stopped smoking, it wouldn't have changed a thing!".
+
+That is a difficult explanation to refute. What would the counterfactual look like? You'd need either to run an RCT (which would be unethical) or find someone with the exact same genetic makeup who happened to not be a smoker. But surely this close of a match doesn't exist...
+
+Unless your patient is one of an identical pair of twins. While this scenario is rare, there are plenty of pairs of identical twins that can be used to evaluate precisely this kind of scenario. At the end of the 20th century, researchers in Finland compiled a large data base of identical twins where one of them smoked and the other did not. In pair after pair, they found it much more likely that the twin who smoked was more likely to develop cancer. This technique, using identical twins to get perfect matches on genetics, has been a rich source of breakthroughs in understanding genetic determinants of disease[^twins].
+
+[^twins]: There is a rich literature that uses data bases of twins to determine genetic determinants of health outcomes. For a recent study on smoking and cancer, see [Cancer in twin pairs discordant for smoking: The Nordic Twin Study of Cancer](https://pubmed.ncbi.nlm.nih.gov/35143046/) by Korhonen et al., 2022.
+
+### Matching
+
+In most data sets, you are not guaranteed to have a sibling for each subject. However, we can still use the idea of the Evelyn-Eleanor study by looking directly at the covariates for each treated subject and searching for a control subject with similar values. This general approach is called *matching*[^match_predict].
+
+[^match_predict]: Matching is conceptually related to prediction, since you can think of it as a way to predict the missing counterfactual outcome for an observed subject.  However, compared to the problems we tackled in the prediction unit, we can't as easily evaluate how good the predictions are, since we never get to see the counterfactual outcomes or calculate the equivalent of a test MSE.
+
+There are many methods for determining which two units in a data set are the closest matches for one another. One simple idea is to compute the ***Euclidean distance*** between the covariates of any two units. Here is the formula for Euclidean distance $d_{ij}$ between two subjects $i$ and $j$ each with $k$ measaured covariates.  We let $(x_{1i}, \ldots, x_{ki}$ represent subject $i$'s covariates, and $(x_{1j}, \ldots, x_{kj}$ represent subject $j$'s covariates.
+
+$$
 d_{ij} = \sqrt{\sum^k_{\ell=1}(x_{\ell i} - x_{\ell j})^2}
-\]</span></p>
-<p>If <span class="math inline">\(k=1\)</span> this reduces to the absolute difference <span class="math inline">\(|x_{1i} - x_{1j}|\)</span>. If <span class="math inline">\(k=2\)</span>, then Euclidean distance is the normal two-dimensional distance we are familiar with i.e.&nbsp;what you would get if you use a ruler to measure distance between two points on a piece of paper<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a>.</p>
-<p>After computing the Euclidean distance between each treated unit and each control with the smallest distance, we pair each treated unit to a different control (or if the number of controls is smaller, we pair each control to a different treated unit). We would like the “best” set of pairs according to the Euclidean distance, so we solve an optimization problem to identify the set of pairs with the lowest possible average Euclidean distance. This is called <strong>optimal matching</strong>. We demonstrate this method of optimal matching using a small synthetic data set based on the college graduation data. We start with 5 treated units and 15 controls.</p>
+$$
+
+If $k=1$ this reduces to the absolute difference $|x_{1i} - x_{1j}|$. If $k=2$, then Euclidean distance is the normal two-dimensional distance we are familiar with i.e. what you would get if you use a ruler to measure distance between two points on a piece of paper[^pythagoras].
+
+After computing the Euclidean distance between each treated unit and each control with the smallest distance, we pair each treated unit to a different control (or if the number of controls is smaller, we pair each control to a different treated unit). We would like the "best" set of pairs according to the Euclidean distance, so we solve an optimization problem to identify the set of pairs with the lowest possible average Euclidean distance.  This is called **optimal matching**. We demonstrate this method of optimal matching using a small synthetic data set based on the college graduation data.  We start with 5 treated units and 15 controls.
+-->
 <!--After computing the Euclidean distance between each treated unit and each control with the smallest distance, we go through the treated units one by one and find for each the control with the smallest distance (that has not already been taken by another treated unit).  This is called ***nearest-neighbor matching***. We demonstrate this method of nearest-neighbor matching using a small synthetic data set based on the college graduation data.  We start with 5 treated units and 15 controls.-->
-<div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>    GPA years_exp      rec cal_grad good_job
+<!--
+[^pythagoras]: For $k=2$ the Euclidean distance is also the same notion of distance that we get from the Pythagorean theorem.  The general formula extends this idea to many dimensions.
+-->
+<!--
+
+
+::: {.cell}
+::: {.cell-output .cell-output-stdout}
+
+```
+    GPA years_exp      rec cal_grad good_job
 1  3.73         3 moderate    FALSE      yes
 2  3.36         0 moderate    FALSE       no
 3  3.25         1   strong    FALSE      yes
@@ -727,31 +2324,25 @@ d_{ij} = \sqrt{\sum^k_{\ell=1}(x_{\ell i} - x_{\ell j})^2}
 17 3.11         0   strong    FALSE       no
 18 3.29         2 moderate    FALSE      yes
 19 3.48         2   strong    FALSE      yes
-20 3.73         1 moderate    FALSE      yes</code></pre>
-</div>
-</div>
-<p>We conduct optimal matching. Since there are 5 treated units and 15 controls, we end up forming five matched pairs and discarding the 10 leftover controls (if we had started with more treated units than controls, we would have discarded treated units instead).</p>
-<p>These plots show how covariate balance has improved thanks to matching, using density plots for treated and control groups overlaid on one another (the gray lines give the density of the control distribution for each covariate and the black lines give the density of the treated distributions). <!--We can use the \texttt{plot} function to compare how close paired units lie on each variable.--></p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="notes_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>We can also look at a Love plot comparing the standardized differences before and after<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a> matching.</p>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="notes_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Prior to matching, students who did not go to Cal looked very different from those who did; on average, they had higher GPAS and more years of experience, but the Cal grads were much more likely to have strong letters and much less likely to have weak letters. However, after matching the two groups look almost identical, albeit with a slightly higher average GPA among the Cal grads<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a>.</p>
+20 3.73         1 moderate    FALSE      yes
+```
+
+
+:::
+:::
+
+
+We conduct optimal matching.  Since there are 5 treated units and 15 controls, we end up forming five matched pairs and discarding the 10 leftover controls (if we had started with more treated units than controls, we would have discarded treated units instead).  
+
+These plots show how covariate balance has improved thanks to matching, using density plots for treated and control groups overlaid on one another (the gray lines give the density of the control distribution for each covariate and the black lines give the density of the treated distributions). <!--We can use the \texttt{plot} function to compare how close paired units lie on each variable.-->
+<!--
+Prior to matching, students who did not go to Cal looked very different from those who did; on average, they had higher GPAS and more years of experience, but the Cal grads were much more likely to have strong letters and much less likely to have weak letters.  However, after matching the two groups look almost identical, albeit with a slightly higher average GPA among the Cal grads[^matchit_options].
+
+[^smd_after]: Note that when we compute SMDs after matching, we use the same denominator as for the original SMD (based on the entire dataset). This ensures that the "before matching" and "after matching" SMDs use the same standard deviation measure as units, which allows us to compare them meaningfully.
+ 
+[^matchit_options]: optimal matching may not always fix balance this effectively.  Sometimes one of the treated units has no comparable control available, or not all variables end up balanced well.  In these scenarios, modifications to the matching strategy can help, including eliminating some treated units or using a different kind of distance.  Although we won't discuss these modifications in detail, the  `MatchIt` package in R supports many of them and provides a handy online guide: <https://kosukeimai.github.io/MatchIt/articles/matching-methods.html>.
+
+
 <!--```{r}
 library(infer)
 set.seed(2024-3-27)
@@ -784,42 +2375,39 @@ null |> get_p_value(obs_stat, direction = 'both')
 a good job by 0.4, the p-value is very high suggesting that such high values are
 expected to occur frequently even under the null hypothesis that Cal graduation
 status and holding a good job are independent.-->
+<!--
+## Unobserved confounding
+
+There is at least one important difference between the matched studies discussed above and a natural experiment. In the matched study, we don't have any compelling reason to believe that graduation from Cal was randomly assigned between siblings or matched subjects. It's possible that the decision was random, but it's also possible that some hidden factor drove the decision. For example, we don't have any information about the career goals or interests of these students. If the Berkeley students all chose to attend because they love statistics and their siblings or matched controls all skipped college and spent their time practicing the guitar because they dream of becoming rock stars then maybe the real reason the former group is employed is because of their interest in a field with good job opportunities, not because of the college they attended. In the smoking twins study, it could be that the smoking twins pursued other kinds of risky behaviors (e.g. drug use, poor diet, working in dangerous jobs) at a higher rate than the non-smoking twins despite their genetic similarity. In either case, we can't be sure whether any apparent effect we observe is due to our treatment or due to these hidden differences.
+
+Unless we happened to measure these covariates, the data does not help us much to refute these considerations. We have to rely on our judgment about the context to evaluate whether they are more plausible than the treatment effect. This situation is called unobserved confounding, and if it is present it can lead to substantially biased treatment effect estimates.
+
+**Unobserved confounding**
+:   When unmeasured covariates predictive of our outcome variable are present and
+imbalanced in our study.
+
+In order to trust the causal claims arising from a matched observational study, we need to assume that there is **no unobserved confounding**.
+
+Notice that if we had been able to randomly assign college graduation or smoking status and had a large number of replicates, unobserved confounding would not be a concern.  Because we know randomized treatment assignment is independent of everything about study subjects, whether observed or unobserved, we expect it to balance unobserved quantities on average and can ignore them. This is the biggest thing you give up when you don't run an RCT. 
+-->
+<!-- You need to assume
+that unobserved variables are not present.  MENTION SENSITIVITY ANALYSIS HERE OR LATER?-->
 </section>
-</section>
-<section id="unobserved-confounding" class="level2">
-<h2 class="anchored" data-anchor-id="unobserved-confounding">Unobserved confounding</h2>
-<p>There is at least one important difference between the matched studies discussed above and a natural experiment. In the matched study, we don’t have any compelling reason to believe that graduation from Cal was randomly assigned between siblings or matched subjects. It’s possible that the decision was random, but it’s also possible that some hidden factor drove the decision. For example, we don’t have any information about the career goals or interests of these students. If the Berkeley students all chose to attend because they love statistics and their siblings or matched controls all skipped college and spent their time practicing the guitar because they dream of becoming rock stars then maybe the real reason the former group is employed is because of their interest in a field with good job opportunities, not because of the college they attended. In the smoking twins study, it could be that the smoking twins pursued other kinds of risky behaviors (e.g.&nbsp;drug use, poor diet, working in dangerous jobs) at a higher rate than the non-smoking twins despite their genetic similarity. In either case, we can’t be sure whether any apparent effect we observe is due to our treatment or due to these hidden differences.</p>
-<p>Unless we happened to measure these covariates, the data does not help us much to refute these considerations. We have to rely on our judgment about the context to evaluate whether they are more plausible than the treatment effect. This situation is called unobserved confounding, and if it is present it can lead to substantially biased treatment effect estimates.</p>
-<dl>
-<dt><strong>Unobserved confounding</strong></dt>
-<dd>
-When unmeasured covariates predictive of our outcome variable are present and imbalanced in our study.
-</dd>
-</dl>
-<p>In order to trust the causal claims arising from a matched observational study, we need to assume that there is <strong>no unobserved confounding</strong>.</p>
-<p>Notice that if we had been able to randomly assign college graduation or smoking status and had a large number of replicates, unobserved confounding would not be a concern. Because we know randomized treatment assignment is independent of everything about study subjects, whether observed or unobserved, we expect it to balance unobserved quantities on average and can ignore them. This is the biggest thing you give up when you don’t run an RCT. <!-- You need to assume
-that unobserved variables are not present.  MENTION SENSITIVITY ANALYSIS HERE OR LATER?--></p>
+<section id="summary" class="level3">
+<h3 class="anchored" data-anchor-id="summary">Summary</h3>
+<p>We don’t need to give up on evaluating causal claims just because we are unable to assign treatments at random as in an experiment. We can still squeeze out one last drop, sometimes.</p>
+<p>We saw how the Confounding problem is created by Confounders: covariates that bias the potential outcomes between treatment and control.</p>
+<p>At the same time, we saw that if we measure all the confounders, we can attempt to approximate a Random Experiment by finding similar individuals with different treatment status in the same data set by matching observations on their covariates.</p>
+<p>If we can argue that we measured all the confounders (which is an extremely ambitious claim), and we apply matching, the potential outcome balance is restored across treatment and control, and we can produce reliable estimates of the <span class="math inline">\(\mbox{ATE}\)</span>!</p>
 <div class="tutorial-part-nav tutorial-part-nav-bottom">
 <p><a href="../../5-causation/03-matching/tutorial.html" class="tutorial-nav-next">Continue on to the tutorial ⮕</a></p>
 </div>
 
 
 </section>
+</section>
 
-
-<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
-
-<ol>
-<li id="fn1"><p>Image credit Keith Allison, obtained from Wikimedia Commons.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>From Price, J., &amp; Wolfers, J. (2010). Racial discrimination among NBA referees. , 125(4), 1859-1887.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>Interestingly, after Price’s and Wolfers’ study led to a back-and-forth debate with NBA statisticians and received significant media attention, they repeated their study on mid-2010s data and found that the effect had disappeared. Based on these results, they claimed that awareness of the potential for racial bias can cause evaluators to eliminate it from their process. You can read about their follow-up study in Pope, D. G., Price, J., &amp; Wolfers, J. (2018). Awareness reduces racial bias. <em>Management Science</em>, 64(11), 4988-4995.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>There is a rich literature that uses data bases of twins to determine genetic determinants of health outcomes. For a recent study on smoking and cancer, see <a href="https://pubmed.ncbi.nlm.nih.gov/35143046/">Cancer in twin pairs discordant for smoking: The Nordic Twin Study of Cancer</a> by Korhonen et al., 2022.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>Matching is conceptually related to prediction, since you can think of it as a way to predict the missing counterfactual outcome for an observed subject. However, compared to the problems we tackled in the prediction unit, we can’t as easily evaluate how good the predictions are, since we never get to see the counterfactual outcomes or calculate the equivalent of a test MSE.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>For <span class="math inline">\(k=2\)</span> the Euclidean distance is also the same notion of distance that we get from the Pythagorean theorem. The general formula extends this idea to many dimensions.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>Note that when we compute SMDs after matching, we use the same denominator as for the original SMD (based on the entire dataset). This ensures that the “before matching” and “after matching” SMDs use the same standard deviation measure as units, which allows us to compare them meaningfully.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>optimal matching may not always fix balance this effectively. Sometimes one of the treated units has no comparable control available, or not all variables end up balanced well. In these scenarios, modifications to the matching strategy can help, including eliminating some treated units or using a different kind of distance. Although we won’t discuss these modifications in detail, the <code>MatchIt</code> package in R supports many of them and provides a handy online guide: <a href="https://kosukeimai.github.io/MatchIt/articles/matching-methods.html" class="uri">https://kosukeimai.github.io/MatchIt/articles/matching-methods.html</a>.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-</ol>
-</section></div></main> <!-- /main -->
+</main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

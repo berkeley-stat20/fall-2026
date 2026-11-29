@@ -118,14 +118,43 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 <script type="module" src="../../site_libs/quarto-ojs/quarto-ojs-runtime.js"></script>
 <link href="../../site_libs/quarto-ojs/quarto-ojs.css" rel="stylesheet">
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <meta property="og:title" content="Causal Effects in Observational Studies – Stat 20 (Fall 2026)">
-<meta property="og:description" content="Natural experiments and matching">
+<meta property="og:description" content="Matching">
 <meta property="og:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/assets/stat20-hex.png">
 <meta property="og:site_name" content="Stat 20">
 <meta name="twitter:title" content="Causal Effects in Observational Studies – Stat 20 (Fall 2026)">
-<meta name="twitter:description" content="Natural experiments and matching">
-<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/tutorial_files/figure-html/unnamed-chunk-4-1.png">
+<meta name="twitter:description" content="Matching">
+<meta name="twitter:image" content="https://stat20.berkeley.edu/fall-2026/5-causation/03-matching/tutorial_files/figure-html/unnamed-chunk-6-1.png">
 <meta name="twitter:image-height" content="960">
 <meta name="twitter:image-width" content="1344">
 <meta name="twitter:card" content="summary_large_image">
@@ -338,7 +367,7 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 <header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../../tutorials.html">R Tutorials</a></li><li class="breadcrumb-item"><a href="../../5-causation/03-matching/tutorial.html">Causal Effects in Observational Studies</a></li></ol></nav>
 <div class="quarto-title">
 <h1 class="title">Causal Effects in Observational Studies</h1>
-<p class="subtitle lead">Natural experiments and matching</p>
+<p class="subtitle lead">Matching</p>
 </div>
 
 
@@ -368,67 +397,139 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
 <ul>
-<li>TODO</li>
+<li>the <code>Matching</code> package</li>
+<li>the <code>Match</code> command for nearest-neighbor matching</li>
+<li>using the output to compute a confidence interval</li>
+<li>using the output to perform a hypothesis test</li>
+<li>visualizing pre/post matching covariate balance with <code>love.plot</code></li>
+<li>visualizing pre/post matching covariate distribution with <code>bal.plot</code></li>
 </ul>
 </div>
 </div>
 </div>
 <section id="the-ideas-in-code" class="level2">
 <h2 class="anchored" data-anchor-id="the-ideas-in-code">The Ideas in Code</h2>
-<p>We use the <code>MatchIt</code> package in R to conduct optimal matching using the Euclidean distance. The command <code>matchit</code> uses a formula argument much like <code>lm</code> to specify the treatment variable and the covariates on which to match. We also specify that we’re doing optimal matching and using a Euclidean distance. <!--[^order].--></p>
+<p>We use the <code>Matching</code> package in R to conduct nearest-neighbor matching using the Scaled Euclidean distance. The command <code>Match</code> takes in several arguments. The trickiest one is the covariates <code>X</code>, so the first thing we’ll do is to format the covariates into a numerical matrix. This is because some of the covariates are categrorical, so of course we’ll need to somehow make them numerical, in order to calculate distances between observations.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(MatchIt)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>grad_matched <span class="ot">&lt;-</span> <span class="fu">matchit</span>(cal_grad <span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">method =</span> <span class="st">'optimal'</span>,</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                        <span class="at">distance =</span> <span class="st">'euclidean'</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                        <span class="at">data =</span> grad_job)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-<!--[^order]: The `m.order = 'closest'` argument specifies that when going through the treated units to find matches we go in increasing order of distance to the nearest control. This doesn't always matter that much but sometimes can lead to better matches than going through in the order the subjects appear in the data, which is the default behavior.-->
-<p>Calling <code>plot</code> on objects created by <code>matchit</code> gives you diagnostics comparing the similarity of treated and control covariates before and after matching</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(grad_matched, <span class="at">type =</span> <span class="st">'density'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tutorial_files/figure-html/unnamed-chunk-4-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>We can also pass <code>matchit</code> objects into the <code>bal.tab</code> command and use the argument <code>un = TRUE</code> to create a Love plot with both pre- and post-matching covariate SMDs.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>grad_matched <span class="sc">|&gt;</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">bal.tab</span>(<span class="at">s.d.denom =</span> <span class="st">'pooled'</span>, <span class="at">binary =</span> <span class="st">'std'</span>, <span class="at">un =</span> <span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">plot</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="tutorial_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-<p>Since after matching our comparison groups closely resemble what we might have seen in a randomized experiment, we report the sample difference in means as our estimate of the average treatment effect and conduct a hypothesis test as we would have in a randomized trial where we were able to assign Berkeley graduation status at random. To use the data only from the matched individuals, rather than everyone in <code>grad_job</code>, we start with the output object from the matching step and pipe it to the <code>match.data</code> command to obtain the smaller data frame.</p>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(infer)</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>grad_matched <span class="sc">|&gt;</span></span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>   <span class="fu">match.data</span>() <span class="sc">|&gt;</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">specify</span>(<span class="at">response =</span> good_job,</span>
-<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">explanatory =</span> cal_grad,</span>
-<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>          <span class="at">success =</span> <span class="st">"yes"</span>) <span class="sc">|&gt;</span></span>
-<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calculate</span>(<span class="at">stat =</span> <span class="st">"diff in props"</span>, <span class="at">order =</span> <span class="fu">c</span>(<span class="st">"TRUE"</span>,<span class="st">"FALSE"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>X <span class="ot">&lt;-</span> <span class="fu">model.matrix</span>(<span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">data =</span> grad_job)[, <span class="sc">-</span><span class="dv">1</span>]</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>X</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>Response: good_job (factor)
-Explanatory: cal_grad (factor)
-# A tibble: 1 × 1
-   stat
-  &lt;dbl&gt;
-1   0.4</code></pre>
+<pre><code>    GPA years_exp recstrong recweak
+1  3.73         3         0       0
+2  3.36         0         0       0
+3  3.25         1         1       0
+4  3.19         0         0       0
+5  2.66         3         0       1
+6  3.67         3         0       0
+7  3.22         3         0       0
+8  3.16         1         1       0
+9  2.70         1         1       0
+10 3.11         2         0       0
+11 3.65         2         0       0
+12 3.84         0         0       1
+13 3.42         3         0       0
+14 3.27         2         0       0
+15 2.67         1         1       0
+16 3.76         2         0       1
+17 3.11         0         1       0
+18 3.29         2         0       0
+19 3.48         2         1       0
+20 3.73         1         0       0</code></pre>
 </div>
 </div>
-<p>We estimate that graduation from Cal increases the probability of obtaining a good job by 0.4.</p>
-<section id="summary" class="level3">
-<h3 class="anchored" data-anchor-id="summary">Summary</h3>
-<p>We don’t need to give up on evaluating causal claims just because we are unable to assign treatments at random as in an experiment. In the best case, we can find natural experiments, or situations where nature or someone else assigns treatments essentially at random. Even if a natural experiment isn’t available, we can attempt to approximate one by finding similar individuals with different treatment status in the same data set by matching subjects on their covariates. When matched comparisons balance observe covariates well we can argue in favor of causal claims, although concerns about unobserved covariates (which are absent in randomized trials) remain.</p>
+<p>You see? <code>X</code> is numerical. The program created numerical indicator variables for the categorical variable <code>rec</code>. The reference level is clearly <code>"rec_moderate"</code>.</p>
+<p>Now we need to feed the function <code>Match</code> the treatment variable <code>Tr</code>, the outcome variable <code>Y</code> (which I’m turning to numerical as well), and also specify that we’re doing nearest-neighbor matching using Scaled Euclidean distance. <!--[^order].--></p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(Matching)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>out <span class="ot">&lt;-</span> <span class="fu">with</span>(grad_job, <span class="co"># the function with() helps us feed the dataset to Match()</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">Match</span>(<span class="at">Y =</span> <span class="fu">ifelse</span>(good_job <span class="sc">==</span> <span class="st">"yes"</span>, <span class="dv">1</span>, <span class="dv">0</span>), <span class="co"># turning this into a numerical variable</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>        <span class="at">Tr =</span> cal_grad,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">X =</span> X,</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">estimand =</span> <span class="st">"ATE"</span>, <span class="co"># this means that we are estimating the full ATE</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="at">M =</span> <span class="dv">1</span>,           <span class="co"># we're using only one nearest neighbor</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">replace =</span> <span class="cn">TRUE</span>,  <span class="co"># matches can be reused</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">Weight =</span> <span class="dv">1</span>))     <span class="co"># scaled Euclidean distance</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>After the matching is done, we can visualize the results:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(out)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>
+Estimate...  0.4 
+AI SE......  0.18974 
+T-stat.....  2.1082 
+p.val......  0.035015 
+
+Original number of observations..............  20 
+Original number of treated obs...............  5 
+Matched number of observations...............  20 
+Matched number of observations  (unweighted).  20 </code></pre>
+</div>
+</div>
+<p>It seems that we estimated <span class="math inline">\(\widehat{\mbox{ATE}}=\)</span> 0.4 with a standard error <span class="math inline">\(\widehat{\mbox{SE}} =\)</span> 0.1897367.</p>
+<p>How would you build a 95% C.I. for the <span class="math inline">\(\mbox{ATE}\)</span>?</p>
+<p><span class="math display">\[
+\begin{aligned}
+95\%\text{ C.I.}
+&amp;= \widehat{\mbox{ATE}} \pm 1.96 \cdot \widehat{\mbox{SE}}\\
+&amp;= 0.4 \pm 1.96 \cdot 0.1897\\
+&amp;= 0.4 \pm 0.3719\\
+&amp;= [0.0281,\; 0.7719].
+\end{aligned}
+\]</span></p>
+<p>Pretty wide, but still showing a clearly positive estimate of the effect of going to Cal.</p>
+<p>We can see the same thing by noticing that the summary ouput also gives us the p-value for the hypothesis test of <span class="math inline">\(H_0 : \mbox{ATE} =0\)</span> as , which is clearly below 5%.</p>
+<!--[^order]: The `m.order = 'closest'` argument specifies that when going through the treated units to find matches we go in increasing order of distance to the nearest control. This doesn't always matter that much but sometimes can lead to better matches than going through in the order the subjects appear in the data, which is the default behavior.-->
+<p>We can then use <code>Cobalt</code> and pass <code>Match</code> objects into the <code>love.plot</code> command, to create a Love plot with both pre- and post-matching covariate SMDs.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">love.plot</span>(out, <span class="at">formula =</span> cal_grad  <span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">data =</span> grad_job,</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>          <span class="at">binary =</span> <span class="st">"std"</span>, <span class="at">s.d.denom =</span> <span class="st">"pooled"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We can also visualize not just the means, but the entire distributions of the covariates in treatment vs.&nbsp;control before and after matching, to see how matching somewhat corrects the imbalance. Use the <code>bal.plot</code> function.</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bal.plot</span>(out, <span class="at">formula =</span> cal_grad  <span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">data =</span> grad_job,</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">var.name =</span> <span class="st">"rec"</span>, <span class="at">which =</span> <span class="st">"both"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<p>We see that the balance is reached for <code>"strong"</code> but it’s actually made worse for <code>"moderate"</code>. this is again due to the awkwardly small sample we are working with.</p>
+<p>The same can be done with the other two covariates:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bal.plot</span>(out, <span class="at">formula =</span> cal_grad  <span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">data =</span> grad_job,</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">var.name =</span> <span class="st">"GPA"</span>, <span class="at">which =</span> <span class="st">"both"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bal.plot</span>(out, <span class="at">formula =</span> cal_grad  <span class="sc">~</span> GPA <span class="sc">+</span> years_exp <span class="sc">+</span> rec, <span class="at">data =</span> grad_job,</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>         <span class="at">var.name =</span> <span class="st">"years_exp"</span>, <span class="at">which =</span> <span class="st">"both"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="tutorial_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
 
 
 <script type="ojs-module-contents">
@@ -445,7 +546,6 @@ eyJjb250ZW50cyI6W119
 <script type="vfs-file">
 W10=
 </script>
-</section>
 </section>
 
 </main> <!-- /main -->
