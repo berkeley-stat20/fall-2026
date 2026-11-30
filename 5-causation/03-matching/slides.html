@@ -158,30 +158,49 @@ STAT 20: Introduction to Probability and Statistics
 </div>
 
 </section>
+<section class="slide level2">
+
+<!--
+
+{.warmup-question} 
+::: poll
+What is the treatment variable? What type of variable is it?
+:::
+
+:::{.answer}
+:::
+-->
+</section>
 <section>
-<section id="concept-questions" class="title-slide slide level1 center">
-<h1>Concept Questions</h1>
+<section id="warmup" class="title-slide slide level1 center">
+<h1>Warmup <div id="timer_c37ffefd3ede68693efc4cbb39e1f6f549c5c4bd" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+  <div class="countdown-controls">
+    <button class="countdown-bump-down">−</button>
+    <button class="countdown-bump-up">+</button>
+ </div>
+ <code class="countdown-time"><span class="countdown-digits minutes">05</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+ </div></h1>
 
 </section>
-<section id="section" class="slide level2">
+<section id="section" class="slide level2 warmup-question smaller scrollable">
 <h2></h2>
 <p>To study the impact of receiving permanent resident status on mental health, we compare answers to a psychiatric survey from people who entered and won the US green card lottery to answers from others who entered but did not win.</p>
 <div class="poll">
 <p>What kind of study is this?</p>
 <ol type="A">
-<li>A randomized trial.</li>
-<li>A natural experiment.</li>
-<li>An observational study that requires matching.</li>
+<li>A perfect Randomized Experiment ready to be analyzed.</li>
+<li>An observational study that is almost as good as a Randomized Experiment.</li>
+<li>An observational study that can be fixed by matching. What might be the confounders?</li>
+<li>A terrible observational study that can’t be fixed in any way. What might be the confounders?</li>
+<li>Not a causal study.</li>
 <li>None of the above.</li>
 </ol>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<div class="countdown" id="timer_ef948a52" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">01</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
-</div>
+<div class="answer fragment">
+<ol start="2" type="A">
+<li>An observational study that is almost as good as a Randomized Experiment.</li>
+</ol>
+<p>That’s because essentially the lottery winners were randomly drawn (treatment). However, it’s not a randomized experiment because it was not directly randomized by the researchers.</p>
 </div>
 <aside class="notes">
 <p>This is the first of a series of questions that each ask students to classify a study. You may want to consider going through all of these questions before reviewing answers and then having a broader discussion about all the examples.</p>
@@ -198,59 +217,67 @@ STAT 20: Introduction to Probability and Statistics
           display:block!important;
       }</style></aside>
 </section>
-<section id="section-1" class="slide level2">
+<section id="section-1" class="slide level2 warmup-question smaller scrollable">
 <h2></h2>
-<p>To study the impact of childhood trauma on later academic performance, we compare GRE scores for students who lost a close family member in an automobile accident before the age of 8 to GRE scores for students who did not lose a close family member before age 8.</p>
+<p>To study the impact of applying for permanent resident status on mental health, we compare answers to a psychiatric survey from people who entered the US green card lottery to answers from others who did not enter it.</p>
 <div class="poll">
 <p>What kind of study is this?</p>
 <ol type="A">
-<li>A randomized trial.</li>
-<li>A natural experiment.</li>
-<li>An observational study that requires matching.</li>
+<li>A perfect Randomized Experiment ready to be analyzed.</li>
+<li>An observational study that is almost as good as a Randomized Experiment.</li>
+<li>An observational study that can be fixed by matching. What might be the confounders?</li>
+<li>A terrible observational study that can’t be fixed in any way. What might be the confounders?</li>
+<li>Not a causal study.</li>
 <li>None of the above.</li>
 </ol>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<div class="countdown" id="timer_e9708c92" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">01</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
+<div class="answer fragment">
+<ol start="3" type="A">
+<li>An observational study that can be fixed by matching.</li>
+</ol>
+<p>That’s because applying for green card is not a treatment that was assigned randomly at all. For example, one confounder could be <strong>literacy</strong>: an illiterate person might be much less likely to apply and more likely to have poor mental health. Another massive confounder might be <strong>previous mental health conditions</strong>: someone with poor pre-assignment mental health might be less likely to apply and also be more likely to have poor post-assignment mental health. There are dozens and dozens more.</p>
 </div>
-</div>
-</div>
-<aside class="notes">
-<p>The answer is C, since automobile accidents to one’s parents are not assigned randomly. For example, we’d expect children whose parents work in driving-intensive blue-collar occupations such as trucking, driving for rideshare companies, and commercial delivery to be overrepresented in the treated group, and these subjects are also less likely to pursue graduate school at baseline giving that their parents may not have attended college at all.</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
 </section>
-<section id="section-2" class="slide level2">
+<section id="section-2" class="slide level2 warmup-question smaller scrollable">
+<h2></h2>
+<p>To study the impact of mid-year teacher substitution on later academic performance, we compare GRE scores for students who had a teacher being replaced with a substitute mid year for over 2 months before the age of 15, to GRE scores for students who did have happen to them.</p>
+<div class="poll">
+<p>What kind of study is this?</p>
+<ol type="A">
+<li>A perfect Randomized Experiment ready to be analyzed.</li>
+<li>An observational study that is almost as good as a Randomized Experiment.</li>
+<li>An observational study that can be fixed by matching. What might be the confounders?</li>
+<li>A terrible observational study that can’t be fixed in any way. What might be the confounders?</li>
+<li>Not a causal study.</li>
+<li>None of the above.</li>
+</ol>
+</div>
+<div class="answer fragment">
+<ol start="3" type="A">
+<li>An observational study that can be fixed by matching.</li>
+</ol>
+<p>Teacher substitution might feel just “random” but it definitely isn’t. For example <strong>socio economic status</strong> might be a confounder: poorer kids might be more likely to live in areas where both teacher substitution is more common (teachers want to leave) and their later GRE scores might be also impacted by them beeing poorer.</p>
+</div>
+</section>
+<section id="section-3" class="slide level2 warmup-question smaller scrollable">
 <h2></h2>
 <p>To study the effectiveness of a blood pressure medication, we enroll 500 patients. We take the blood pressure of all patients before anyone receives medication. We assign the 200 patients with the highest blood pressure readings to get the medication, assigning the others to be controls.</p>
 <div class="poll">
 <p>What kind of study is this?</p>
 <ol type="A">
-<li>A randomized trial.</li>
-<li>A natural experiment.</li>
-<li>An observational study that requires matching.</li>
+<li>A perfect Randomized Experiment ready to be analyzed.</li>
+<li>An observational study that is almost as good as a Randomized Experiment.</li>
+<li>An observational study that can be fixed by matching. What might be the confounders?</li>
+<li>A terrible observational study that can’t be fixed in any way. What might be the confounders?</li>
+<li>Not a causal study.</li>
 <li>None of the above.</li>
 </ol>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<div class="countdown" id="timer_4013527b" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
-<code class="countdown-time"><span class="countdown-digits minutes">01</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
-</div>
-</div>
+<div class="answer fragment">
+<ol start="4" type="A">
+<li>A terrible observational study that can’t be fixed in any way. What might be the confounders?</li>
+</ol>
+<p>The treatment assignment was deterministically decided based on a massive confounder: the pre-treatment blood pressure. Of course pre-treatment blood pressure is very strongly associated with post-treatment blood pressure (the outcome).</p>
 </div>
 <aside class="notes">
 <p>This is a terrible study design, which builds in confounding on an important covariate. Although you could attempt matching here, it would likely be ineffective since it would be very hard to create many close matches on pre-treatment blood pressure. So “none of the above” seems like the most reasonable answer here.</p>
@@ -266,11 +293,15 @@ STAT 20: Introduction to Probability and Statistics
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
+</section></section>
+<section>
+<section id="concept-questions" class="title-slide slide level1 center">
+<h1>Concept Questions</h1>
+
 </section>
-<section id="section-3" class="slide level2">
+<section id="section-4" class="slide level2 smaller scrollable">
 <h2></h2>
 <p>In the next slide, you will see the first few rows of a dataset containing demographic information on California counties. Scroll to see all of the rows.</p>
-<div class="fragment">
 <div class="poll">
 <p>We are interested in determining whether a difference in <code>median_edu</code> has a causal effect on <code>homeownership</code> using matching. Which county serves as the best counterfactual match to Fresno County?</p>
 <ol type="A">
@@ -296,11 +327,10 @@ STAT 20: Introduction to Probability and Statistics
           overflow: hidden!important;
           display:block!important;
       }</style></aside>
-</div>
 <div class="fragment">
 <div class="cell">
 <div class="cell-output-display">
-<div class="countdown" id="timer_a6a91643" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
+<div class="countdown" id="timer_0f457eca" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
 <div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
 <code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
@@ -308,7 +338,7 @@ STAT 20: Introduction to Probability and Statistics
 </div>
 </div>
 </section>
-<section id="section-4" class="slide level2 scrollable">
+<section id="section-5" class="slide level2 scrollable">
 <h2></h2>
 <div class="cell">
 <div class="cell-output-display">
@@ -398,44 +428,108 @@ STAT 20: Introduction to Probability and Statistics
 </div>
 </div>
 </section>
-<section id="section-5" class="slide level2">
+<section id="section-6" class="slide level2 smaller scrollable">
 <h2></h2>
-<p>In this table there are nine counties, five with <code>some_college</code> values for <code>median_edu</code> and four with <code>hs_diploma</code> values.</p>
+<p>In the next slide, you will see the first few rows of a dataset containing demographic information on California counties. Scroll to see all of the rows.</p>
 <div class="poll">
-<p>How many counties of each type will remain after we conduct optimal matching on <code>metro</code> and <code>smoking_ban</code>?</p>
+<p>We are interested in determining whether a difference in <code>median_edu</code> has a causal effect on <code>homeownership</code> using matching. Which county serves as the best counterfactual match to Fresno County?</p>
 <ol type="A">
-<li><code>some_college</code>: 4, <code>hs_diploma</code>: 4.</li>
-<li><code>some_college</code>: 5, <code>hs_diploma</code>: 4.</li>
-<li><code>some_college</code>: 2, <code>hs_diploma</code>: 2.</li>
-<li><code>some_college</code>: 2, <code>hs_diploma</code>: 4.</li>
-<li>Can’t tell without more information.</li>
+<li>Kern County</li>
+<li>Alameda County</li>
+<li>Contra Costa County</li>
+<li>Shasta County</li>
+<li>Del Norte County</li>
 </ol>
 </div>
-<div class="cell">
-<div class="cell-output-display">
-<div class="countdown" id="timer_8b0d9ee9" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
-<div class="countdown-controls"><button class="countdown-bump-down">−</button><button class="countdown-bump-up">+</button></div>
+<div class="answer fragment">
+<p>When forming matched pairs, you want to look for covariates that are the same and treatments that are different, while you should be ignoring the response completely.</p>
+<p>The answer is (A), Kern County, since both covariates (<code>metro</code> and <code>smoking_ban</code>) are identical to those of Fresno County, but the treatment (<code>med_edu</code>) is different.</p>
+</div>
+</section>
+<section id="section-7" class="slide level2 smaller scrollable">
+<h2></h2>
+<div class="poll">
+<p>The match you just found was</p>
+<ol type="A">
+<li>Exact</li>
+<li>Nearest-neighbor</li>
+<li>Both</li>
+<li>Neither</li>
+</ol>
+</div>
+<div class="answer fragment">
+<p>I’d say (C) both. Because it’s definitely exact as it has all values of X being identical to the original observation. But every time a match is exact, it is also one of the nearest neighbors to the original observation.</p>
+</div>
+</section>
+<section id="section-8" class="slide level2 smaller scrollable">
+<h2></h2>
+<div class="poll">
+<p>With all the observations in the previous sample I can perform</p>
+<ol type="A">
+<li>Exact Matching</li>
+<li>Nearest-neighbor Matching</li>
+<li>Both</li>
+<li>Neither</li>
+</ol>
+</div>
+<div class="answer fragment">
+<p>I’d say (B) in theory as one can always come up with a notion of distance so they can find a closest match. However practically some points lack a truly “close” match.</p>
+<p>Definitely we can’t do exact matching. What’s the exact match for Contra Costa?</p>
+</div>
+</section>
+<section id="section-9" class="slide level2 smaller scrollable">
+<h2></h2>
+<div class="poll">
+<p>Which observation will be used as a match more than any other?</p>
+</div>
+<div class="answer fragment">
+<p>Kern County will be used at least 5 times!!!</p>
+<p>That’s because it’s the only hs_diploma county with metro area being yes.</p>
+<p>This data set is really bad. Most of the results will rely on that county only.</p>
+</div>
+<!--
+## {.smaller .scrollable}
+
+In this table there are nine counties, five with `some_college` values for `median_edu` and four with `hs_diploma` values.  
+
+:::poll
+How many counties of each type will remain after we conduct optimal matching on `metro` and `smoking_ban`?
+
+(A) `some_college`: 4, `hs_diploma`: 4.
+(B) `some_college`: 5, `hs_diploma`: 4.
+(C) `some_college`: 2, `hs_diploma`: 2.
+(D) `some_college`: 2, `hs_diploma`: 4.
+(E) Can't tell without more information.
+
+:::
+
+
+
+::: {.cell}
+::: {.cell-output-display}
+
+```{=html}
+<div class="countdown" id="timer_cdb652c9" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
+<div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
 <code class="countdown-time"><span class="countdown-digits minutes">01</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
-</div>
-</div>
-<aside class="notes">
-<p>This question is designed to shift students away from thinking about individual matched pairs toward thinking about how matching reshapes an entire dataset. The correct answer is (A) since every county with <code>hs_diploma</code> is matched to a single county with <code>some_college</code>.</p>
-<p>This question is also a good jumping off point for a mini-lecture about matching. The county example is not ideal because there are not a lot of close matches and because there are a lot of ties among the distances so the best match is not unique (although Contra Costa County is probably the one that will get dropped since it looks the least like any of the hs_diploma counties).</p>
-<style type="text/css">
-        span.MJX_Assistive_MathML {
-          position:absolute!important;
-          clip: rect(1px, 1px, 1px, 1px);
-          padding: 1px 0 0 0!important;
-          border: 0!important;
-          height: 1px!important;
-          width: 1px!important;
-          overflow: hidden!important;
-          display:block!important;
-      }</style></aside>
+```
+
+:::
+:::
+
+
+::: notes
+
+This question is designed to shift students away from thinking about individual matched pairs toward thinking about how matching reshapes an entire dataset.  The correct answer is (A) since every county with `hs_diploma` is matched to a single county with `some_college`.
+
+This question is also a good jumping off point for a mini-lecture about matching.  The county example is not ideal because there are not a lot of close matches and because there are a lot of ties among the distances so the best match is not unique (although Contra Costa County is probably the one that will get dropped since it looks the least like any of the hs_diploma counties).
+
+:::
+-->
 <!--
 
-##
+## {.smaller .scrollable}
 
 ::: poll
 
@@ -453,7 +547,7 @@ Which R command correctly performs matching on covariates to measure the impact 
 ::: {.cell-output-display}
 
 ```{=html}
-<div class="countdown" id="timer_17d10a50" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
+<div class="countdown" id="timer_e7232cae" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
 <div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
 <code class="countdown-time"><span class="countdown-digits minutes">01</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
@@ -469,7 +563,7 @@ The correct answer is (C).  This is a good chance to underline the
 idea that the response variable is ignored completely when creating matched pairs and also to drill students on the syntax "treatment ~ covariates," which is shared by both `matchit` and `bal.tab`.
 :::
 
-##
+## {.smaller .scrollable}
 
 ::: poll
 
@@ -482,7 +576,7 @@ Assuming that `metro` and `smoking_ban` variables are the only ones we have meas
 ::: {.cell-output-display}
 
 ```{=html}
-<div class="countdown" id="timer_63e49d75" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
+<div class="countdown" id="timer_d2230b70" data-update-every="1" tabindex="0" style="right:0;bottom:0;">
 <div class="countdown-controls"><button class="countdown-bump-down">&minus;</button><button class="countdown-bump-up">&plus;</button></div>
 <code class="countdown-time"><span class="countdown-digits minutes">02</span><span class="countdown-digits colon">:</span><span class="countdown-digits seconds">00</span></code>
 </div>
@@ -497,16 +591,17 @@ Assuming that `metro` and `smoking_ban` variables are the only ones we have meas
 There's a free response question on PollEV if you want to use it; either I think this works best as a "pair-and-share" group discussion question followed by a brief class discussion (either with groups volunteering answers or you reviewing their submitted short-answers from Poll EV). Some interesting variables to discuss might include median age and whether or not a county contains a large university.
 :::
 
+
+
+# Worksheet 
+
+Fill out this end-of-class survey [here](https://docs.google.com/forms/d/e/1FAIpQLSfi43v_IK8YOSF7TgoQSG2-LN0BpsJP9IXbh7T8qA_-9tdZtQ/viewform?usp=dialog) and see how your answers differ from before!
+
 -->
 </section></section>
-<section id="worksheet" class="title-slide slide level1 center">
-<h1>Worksheet</h1>
-<p>Fill out this end-of-class survey <a href="https://docs.google.com/forms/d/e/1FAIpQLSfi43v_IK8YOSF7TgoQSG2-LN0BpsJP9IXbh7T8qA_-9tdZtQ/viewform?usp=dialog">here</a> and see how your answers differ from before!</p>
-</section>
-
 <section id="break" class="title-slide slide level1 center">
 <h1>Break</h1>
-<div id="timer_922ef4aac4277ba88233a24ac77a64e418d04a62" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_c37ffefd3ede68693efc4cbb39e1f6f549c5c4bd" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
@@ -517,7 +612,7 @@ There's a free response question on PollEV if you want to use it; either I think
 
 <section id="worksheet-causal-effects-in-observational-studies" class="title-slide slide level1 center">
 <h1>Worksheet: Causal Effects in Observational Studies</h1>
-<div id="timer_922ef4aac4277ba88233a24ac77a64e418d04a62" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
+<div id="timer_c37ffefd3ede68693efc4cbb39e1f6f549c5c4bd" class="countdown" data-warn-when="0" data-update-every="1" data-play-sound="false" data-blink-colon="false" data-start-immediately="false" tabindex="0" style="right: 0;bottom: 0;">
   <div class="countdown-controls">
     <button class="countdown-bump-down">−</button>
     <button class="countdown-bump-up">+</button>
