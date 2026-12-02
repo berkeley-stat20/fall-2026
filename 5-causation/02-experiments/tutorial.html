@@ -371,14 +371,14 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 <ul>
 <li><code>cobalt</code> library</li>
 <li>drawing the love plot</li>
-<li>testing for covariance imbalance</li>
+<li>testing for covariate balance</li>
 </ul>
 </div>
 </div>
 </div>
 <section id="ideas-in-code" class="level2">
 <h2 class="anchored" data-anchor-id="ideas-in-code">Ideas in Code</h2>
-<p>You won’t need to learn a lot of new code in this unit because most of the heavy lifting will be done by methods learned in the generalization unit. Here we’re gonna learn how to use the <code>cobalt</code> library to check for covariate imbalance.</p>
+<p>You won’t need to learn a lot of new code in this unit because most of the heavy lifting will be done by methods learned in the generalization unit. Here we’re going to learn how to use the <code>cobalt</code> library to check for covariate balance.</p>
 <section id="covariate-balance-with-cobalt" class="level3">
 <h3 class="anchored" data-anchor-id="covariate-balance-with-cobalt">Covariate balance with <code>cobalt</code></h3>
 <p>First we create a data frame to store the pdf vs.&nbsp;website data.</p>
@@ -392,7 +392,7 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 <span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>                 <span class="at">GPA =</span> <span class="fu">c</span>(<span class="fl">3.81</span>, <span class="fl">3.63</span>, <span class="fl">3.20</span>, <span class="fl">2.85</span>, <span class="fl">3.19</span>, <span class="fl">3.80</span>),</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>                 <span class="at">native_speaker =</span> <span class="fu">c</span>(<span class="st">'Yes'</span>,<span class="st">'No'</span>,<span class="st">'Yes'</span>,<span class="st">'No'</span>,<span class="st">'Yes'</span>,<span class="st">'Yes'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<p>The <code>cobalt</code> package in R contains the function <code>bal.tab</code> to create tables of standardized differences. By passing its output to <code>plot</code> you can create a Love plot. Note that <code>cobalt</code> expect treatment variables to be numeric or logical, so we begin by converting <code>group</code> to the logical variable <code>is_website</code>.</p>
+<p>The <code>cobalt</code> package in R contains the function <code>bal.tab</code> to create tables of standardized differences. By passing its output to <code>plot</code> you can create a Love plot. Note that <code>cobalt</code> expects treatment variables to be numeric or logical, so we begin by converting <code>group</code> to the logical variable <code>is_website</code>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(cobalt)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>format_data <span class="ot">&lt;-</span> format_data <span class="sc">|&gt;</span></span>
@@ -409,10 +409,10 @@ gtag('config', 'G-WP7F4QKDC8', { 'anonymize_ip': true});
 </div>
 </div>
 </div>
-<p>Running balance tests uses infer much like we did in the generalization unit. The covariate for which we are testing balance is the response and the treatment is the explanatory variable.</p>
+<p>To run balance tests, we can use infer much like we did in the generalization unit. The covariate for which we are testing balance is the response and the treatment is the explanatory variable.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(infer)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">2024-3-25</span>)</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1996</span>)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>obs_stat <span class="ot">&lt;-</span> format_data <span class="sc">|&gt;</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>   <span class="fu">specify</span>(<span class="at">explanatory =</span> group,</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>          <span class="at">response =</span> GPA) <span class="sc">|&gt;</span></span>
